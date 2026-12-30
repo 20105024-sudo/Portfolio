@@ -1,15 +1,17 @@
 ---
+import { samples } from '../samples';
 import { site, profiles, database } from '../site.config';
 import Art from '../components/Art.astro';
 import CvDialog from '../components/CvDialog.astro';
-interface Props { title: string; description: string; root?: string; path?: string; index?: boolean; scripts?: string[] }
-const { title, description, root = './', path = '/', index = true, scripts = [] } = Astro.props;
+interface Props { title: string; description: string; root?: string; path?: string; index?: boolean; scripts?: string[]; blog?: boolean }
+const { title, description, root = './', path = '/', index = true, scripts = [], blog = false } = Astro.props;
 const url = new URL(path, Astro.site).href;
 const home = root === './' ? '' : `${root}index.html`;
 const person = { '@context': 'https://schema.org', '@type': 'Person', name: site.name, jobTitle: 'Civil Engineer', url: 'https://rubyat.me/', image: 'https://rubyat.me/images/portrait.jpg', alumniOf: 'University of Asia Pacific', sameAs: profiles.map((p) => p.url) };
 // Only this site's own files run here, and only the database can be contacted.
-const csp = ["default-src 'none'", "script-src 'self'", "style-src 'self'", "font-src 'self'", "img-src 'self' data:", `connect-src ${database.url || "'none'"}`, "form-action 'none'", "base-uri 'none'", "object-src 'none'", 'upgrade-insecure-requests'].join('; ');
+const csp = ["default-src 'none'", "script-src 'self'", "style-src 'self'", "font-src 'self'", `img-src 'self' data: ${database.url}`.trim(), `connect-src ${database.url || "'none'"}`, "form-action 'none'", "base-uri 'none'", "object-src 'none'", 'upgrade-insecure-requests'].join('; ');
 const nav = [['projects', 'Projects'], ['research', 'Research'], ['experience', 'Experience'], ['achievements', 'Achievements'], ['contact', 'Contact']];
+const samplePosts = blog && !database.url ? samples : [];
 ---
 <!doctype html>
 <html lang="en">
@@ -22,7 +24,7 @@ const nav = [['projects', 'Projects'], ['research', 'Research'], ['experience', 
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#14574f">
 {index ? <link rel="canonical" href={url}> : <meta name="robots" content="noindex">}
-<link rel="icon" type="image/svg+xml" href={`${root}icon.svg`}>
+<link rel="icon" type="image/svg+xml" href={`${root}icon.svg`}><link rel="apple-touch-icon" href={`${root}icon-180.png`}>
 <meta property="og:type" content="website"><meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:image" content="https://rubyat.me/images/share.png"><meta name="twitter:card" content="summary_large_image">
 <script is:inline src={`${root}boot.js`}></script>
 <link rel="stylesheet" href={`${root}site.css`}>
@@ -31,10 +33,11 @@ const nav = [['projects', 'Projects'], ['research', 'Research'], ['experience', 
 <body data-db-url={database.url} data-db-key={database.publishableKey} data-root={root}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top gut"><div class="wrap">
-  <a class="brand" href={home || '#main'}><img src={`${root}icon.svg`} width="48" height="48" alt="">{site.shortName}</a>
+  <a class="brand" href={home || '#main'}><img src={`${root}logo.svg`} width="50" height="46" alt="">{site.shortName}</a>
   <button id="menu" class="btn line" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main"><ul>
     {nav.map(([id, label]) => <li><a href={`${home}#${id}`}>{label}</a></li>)}
+    <li><a href={`${root}blog/index.html`}>Blog</a></li>
     <li><a href={`${root}play/index.html`}>Bridge game</a></li>
     <li><button class="btn" type="button" data-cv>Get my CV</button></li>
   </ul></nav>
@@ -42,7 +45,7 @@ const nav = [['projects', 'Projects'], ['research', 'Research'], ['experience', 
 <main id="main"><slot /></main>
 <Art name="skyline" />
 <footer class="end gut"><div class="wrap">
-  <p>© {new Date().getFullYear()} {site.name}</p>
+  <p class="sig"><img src={`${root}logo-light.svg`} width="60" height="56" alt="" loading="lazy">© {new Date().getFullYear()} {site.name}</p>
   <ul>{profiles.map((p) => <li><a href={p.url}>{p.name}</a></li>)}<li><a href={`${root}card/index.html`}>Visiting card</a></li><li><a href={`${root}privacy/index.html`}>Privacy</a></li></ul>
 </div></footer>
 <CvDialog root={root} />
@@ -57,6 +60,7 @@ const nav = [['projects', 'Projects'], ['research', 'Research'], ['experience', 
 <script is:inline src={`${root}chat.js`}></script>
 <script is:inline src={`${root}pointer.js`}></script>
 <script is:inline src={`${root}live.js`}></script>
+{samplePosts.length > 0 && <script is:inline type="application/json" id="samples" set:html={JSON.stringify(samplePosts).replace(/</g, '\\u003c')}></script>}
 {scripts.map((s) => <script is:inline src={`${root}${s}`}></script>)}
 </body>
 </html>

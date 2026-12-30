@@ -16,10 +16,33 @@
     $$('.frame,.work .draw').forEach((n) => mid.observe(n));
   }
 
-  // A truck crosses the bridge above the footer once, when it comes into view
-  const sky = $('.skyline'), truck = $('.skyline .truck');
-  if (truck && truck.animate && window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); truck.animate([{ transform: 'translateX(-330px)', opacity: 0 }, { transform: 'translateX(-300px)', opacity: 1, offset: 0.05 }, { transform: 'translateX(0)', opacity: 1 }], { duration: 6000, easing: 'ease-out' }); } }, { threshold: 0.6 }).observe(sky);
+  // Comparison slider: before and after retrofitting, or models A to D from the paper
+  const cmp = $('#compare');
+  if (cmp) {
+    cmp.hidden = false;
+    const tabs = $$('[data-show]', cmp);
+    tabs.forEach((b) => b.addEventListener('click', () => tabs.forEach((o) => { const on = o === b; o.setAttribute('aria-pressed', on); $(`#cmp-${o.dataset.show}`).hidden = !on; })));
+    const say = (n, t) => { if (n.textContent !== t) n.textContent = t; };
+
+    const fit = $('#fit'), jk = $('#jk'), tie = $('#tie'), bars = $$('#bars circle');
+    const nums = (t) => t.split(' ').map(Number), lines = $$('.now[data-before]', cmp).map((n) => ({ n, a: nums(n.dataset.before), b: nums(n.dataset.after) }));
+    // Both ends get the same number of points, so one curve can glide into the other.
+    const spread = (p, m = 60) => { const q = [], L = [0]; for (let i = 2; i < p.length; i += 2) L.push(L[L.length - 1] + Math.hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1])); for (let k = 0, i = 0; k <= m; k++) { const d = L[L.length - 1] * k / m; while (i < L.length - 2 && L[i + 1] < d) i++; const t = (d - L[i]) / (L[i + 1] - L[i] || 1); q.push(p[2 * i] + t * (p[2 * i + 2] - p[2 * i]), p[2 * i + 1] + t * (p[2 * i + 3] - p[2 * i + 1])); } return q; };
+    lines.forEach((l) => { l.p = spread(l.a); l.q = spread(l.b); });
+    const box = (n, h) => { n.setAttribute('x', -h); n.setAttribute('y', -h); n.setAttribute('width', 2 * h); n.setAttribute('height', 2 * h); };
+    const draw = () => {
+      const t = fit.value / 100, half = 60 + 42 * t;
+      box(jk, half); box(tie, Math.max(60, half - 13)); tie.style.opacity = t; $('#bars').style.opacity = t;
+      bars.forEach((c) => { c.setAttribute('cx', c.dataset.x * Math.max(60, half - 22)); c.setAttribute('cy', c.dataset.y * Math.max(60, half - 22)); });
+lines.forEach((l) => l.n.setAttribute('points', t === 0 ? l.n.dataset.before : t === 1 ? l.n.dataset.after : l.p.map((v, i) => (v + (l.q[i] - v) * t).toFixed(1)).join(' ')));
+      say($('#fit-say'), t < 0.05 ? 'Before: the building peaks at about 86 kip along X but only 46 kip along Y, its weak direction.' : t < 0.95 ? 'New concrete, bars and ties are wrapped around the column: 10 by 10 inches becomes 18 by 18.' : 'After: about 108 kip along X and 82 kip along Y, and the curves run on past 9 inches instead of stopping at 4 to 6.');
+      fit.setAttribute('aria-valuetext', t < 0.05 ? 'Before' : t < 0.95 ? `${fit.value} percent` : 'After');
+    };
+    fit.addEventListener('input', draw); draw();
+
+    const model = $('#model'), names = $$('.four button', cmp);
+    const pick = () => { const n = names[model.value]; cmp.dataset.model = 'ABCD'[model.value]; names.forEach((o) => o.setAttribute('aria-pressed', o === n)); say($('#model-say'), n.dataset.say); model.setAttribute('aria-valuetext', n.textContent); };
+    model.addEventListener('input', pick); names.forEach((n) => n.addEventListener('click', () => { model.value = n.dataset.i; pick(); })); pick();
   }
 
   // Photos and drawings open large, with next and previous

@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 const BASE = process.env.BASE || 'http://127.0.0.1:4401', WIRED = process.env.WIRED, OUT = process.env.OUT;
 const b = await chromium.launch({ executablePath: process.env.CHROME || ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync) });
 let bad = 0; const ok = (n, v, x = '') => { if (!v) bad++; console.log(v ? 'ok  ' : 'FAIL', n, x); };
-const pages = ['/index.html', '/play/index.html', '/card/index.html', '/privacy/index.html', '/404.html', '/projects/amphibious-house/index.html', '/projects/retrofitting-rc-building/index.html', '/projects/seismic-response-soil-structure-interaction/index.html', '/projects/multi-storey-rc-building-bnbc-2020/index.html', '/projects/commercial-building-revit/index.html', '/projects/apartment-building-revit/index.html', '/projects/residential-building-render/index.html', '/projects/brick-building/index.html'];
+const pages = ['/index.html', '/play/index.html', '/blog/index.html', '/write/index.html', '/card/index.html', '/privacy/index.html', '/404.html', '/projects/amphibious-house/index.html', '/projects/retrofitting-rc-building/index.html', '/projects/seismic-response-soil-structure-interaction/index.html', '/projects/multi-storey-rc-building-bnbc-2020/index.html', '/projects/commercial-building-revit/index.html', '/projects/apartment-building-revit/index.html', '/projects/residential-building-render/index.html', '/projects/brick-building/index.html'];
 const sizes = { phone: [360, 740], iphone: [390, 844], tablet: [768, 1024], ipadwide: [1024, 768], laptop: [1366, 768], tv: [1920, 1080], tv4k: [3840, 2160] };
 await Promise.all(Object.entries(sizes).map(async ([n, [width, height]]) => {
   const p = await b.newPage({ viewport: { width, height }, reducedMotion: 'reduce', colorScheme: n === 'iphone' ? 'dark' : 'light' }), errs = [];
@@ -21,7 +21,7 @@ await Promise.all(Object.entries(sizes).map(async ([n, [width, height]]) => {
 { // links
   const p = await b.newPage(); const seen = new Set();
   for (const u of pages.filter((x) => x !== '/404.html')) { await p.goto(BASE + u); for (const h of await p.$$eval('a[href]', (a) => a.map((x) => x.href))) if (h.startsWith(BASE)) seen.add(h); }
-  for (const h of seen) { const [u, id] = h.split('#'); const r = await p.request.get(u); if (u !== p.url() && /\/$|html$/.test(u)) await p.goto(u); if (r.status() >= 400 || (id && !(await p.$(`[id="${id}"]`)))) ok(`link ${h}`, false); }
+  for (const h of seen) { const [u, id] = h.split('#'); const r = await p.request.get(u); if (u !== p.url() && /\/$|html$/.test(u)) await p.goto(u); if (r.status() >= 400 || (id && !id.includes("=") && id !== "all" && !(await p.$(`[id="${id}"]`)))) ok(`link ${h}`, false); }
   ok('internal links', true, String(seen.size)); await p.close();
 }
 { // chat
@@ -49,6 +49,9 @@ await Promise.all(Object.entries(sizes).map(async ([n, [width, height]]) => {
   ok('glow follows mouse', await p.$eval('.glow', (n) => n.classList.contains('on') && !!n.style.transform)); ok('dot cursor', (await p.$eval('.btn', (n) => getComputedStyle(n).cursor)).includes('dot')); ok('typing cursor kept', (await p.$eval('#c-name', (n) => getComputedStyle(n).cursor)) !== (await p.$eval('html', (n) => getComputedStyle(n).cursor)));
   for (const f of ['dot.png', 'dot@2x.png']) ok(f, (await p.request.get(`${BASE}/images/${f}`)).ok());
   await p.click('.event img'); ok('photo enlarges', await p.$eval('.zoom', (d) => d.open)); await p.keyboard.press('ArrowRight'); await p.keyboard.press('Escape'); ok('photo closes', !(await p.$eval('.zoom', (d) => d.open)));
+  await p.fill('#fit', '100'); ok('retrofit slider', (await p.textContent('#fit-say')).startsWith('After: about 108') && +(await p.getAttribute('#jk', 'width')) > 200);
+  await p.click('[data-show=models]'); for (const [i, w] of [[1, 'six storeys'], [2, 'three storeys'], [3, 'held rigidly']]) { await p.fill('#model', String(i)); await p.waitForTimeout(400); ok(`model slider ${i}`, (await p.textContent('#model-say')).includes(w) && (await p.$$eval('.charts .now', (n) => n.filter((x) => getComputedStyle(x).opacity === '1').length)) === 3); }
+  await p.click('.four button'); ok('model names clickable', (await p.inputValue('#model')) === '0'); ok('trucks drive slowly', await p.$$eval('.truck,.lorry', (n) => n.length === 2 && n.every((x) => parseFloat(getComputedStyle(x).animationDuration) >= 40)));
   await p.click('.more summary'); ok('more training opens', await p.$eval('.more', (d) => d.open)); await p.click('#shake'); await p.waitForTimeout(3500); ok('buildings shake', !!(await p.$('.frames .col.hot'))); ok('no errors', !errs.length, errs.join()); await p.close();
   const c = await b.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true }), m = await c.newPage(); await m.goto(BASE); await m.$eval('.who .frame', (n) => n.scrollIntoView({ block: 'center', behavior: 'instant' })); await m.waitForTimeout(400); ok('picture grows on touch scroll', !!(await m.$('.who .frame.near'))); ok('no glow on touch', !(await m.$('.glow'))); await c.close();
 }

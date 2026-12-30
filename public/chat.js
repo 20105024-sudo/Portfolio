@@ -13,6 +13,7 @@
     { ask: 'Get the CV', words: 'cv resume curriculum vitae download pdf', say: 'You can download the CV after filling in a short form with your name and email.', cv: true },
     { ask: 'How do I get in touch?', words: 'contact email mail phone call whatsapp reach message hire hiring available collaborate collaboration request linkedin freelance', say: 'Use the request form for a document, a collaboration or a job, or send a WhatsApp message.', link: ['Contact', '#contact'] },
     { words: 'comment comments review feedback testimonial', say: 'You can leave a comment near the end of the home page. It appears once it has been approved.', link: ['Comments', '#comments'] },
+    { words: 'blog post posts article articles write writing read travel adventure science math', say: 'Rubyat writes about engineering, research and other interests on the blog.', page: ['Read the blog', 'blog/index.html'] },
     { words: 'game play bridge truss fun', say: 'There is a truss bridge game: draw the bars, send a truck across and see what breaks.', page: ['Play the bridge game', 'play/index.html'] },
     { words: 'privacy data store stored security safe cookie cookies', say: 'This chat stays in your browser. The forms store only what you type, and there are no tracking cookies.', page: ['Privacy note', 'privacy/index.html'] },
     { words: 'bot robot ai human chatbot real person', say: 'I am a simple helper with prepared answers about Rubyat, not a person. For anything I cannot answer, use the request form.', link: ['Request form', '#contact'] },

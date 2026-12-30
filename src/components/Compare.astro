@@ -1,0 +1,34 @@
+---
+// One slider, two comparisons. Curves for models A to D are traced from the paper (scripts/trace-paper.py). The retrofit curves are read from Figures 4-1 and 4-2 of the thesis.
+import kobe from '../data/kobe.json';
+import fit from '../data/retrofit.json';
+const line = (p: number[][]) => p.map(([d, v]) => `${(450 + d * 45).toFixed(1)} ${(250 - v * 1.95).toFixed(1)}`).join(' ');
+const models = [
+  ['soil', 'A', 'Soil', 'The full model, with the foundation and 20 m of soil under the building. The other three are simpler stand-ins for it.'],
+  ['springs', 'B', 'Springs', 'Springs stand in for the soil. The paper found this the best match for six storeys, and a close one for ten.'],
+  ['pinned', 'C', 'Pinned', 'The columns are free to turn at the base. The paper found this closest for three storeys, although the base turned much more.'],
+  ['fixed', 'D', 'Fixed', 'The columns are held rigidly at the base. The paper found this close for ten storeys, along with springs.'],
+];
+---
+<div class="compare" id="compare" hidden>
+  <div class="cmp-head"><h3>Compare for yourself</h3>
+    <div class="cmp-tabs" role="group" aria-label="What to compare"><button type="button" data-show="retrofit" aria-pressed="true">Before and after retrofit</button><button type="button" data-show="models" aria-pressed="false">Models A to D</button></div></div>
+  <div id="cmp-retrofit">
+    <svg class="cmp-draw" viewBox="0 0 900 300" role="img" aria-label="A concrete column gaining a jacket, and the building's strength curve rising with it">
+      <g transform="translate(200 142)"><rect id="jk" class="jk" x="-60" y="-60" width="120" height="120"/><rect id="tie" class="tie" x="-60" y="-60" width="120" height="120"/><g id="bars" class="bars">{[[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]].map(([x, y]) => <circle data-x={x} data-y={y} r="7" />)}</g>
+        <rect class="core" x="-60" y="-60" width="120" height="120"/><rect class="tie0" x="-46" y="-46" width="92" height="92"/><g class="bars0">{[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, y]) => <circle cx={x * 39} cy={y * 39} r="6" />)}</g></g>
+      <text x="200" y="288" text-anchor="middle">Column section</text>
+      <path class="axis" d="M450 20V250H880"/>{(['x', 'y'] as const).map((k) => <><polyline class="was" points={line(fit.before[k])}/><polyline class={`now dir-${k}`} points={line(fit.before[k])} data-before={line(fit.before[k])} data-after={line(fit.after[k])}/></>)}
+      <text x="450" y="288">Roof movement, 0 to 9 in</text><text x="466" y="28">Sideways load</text></svg>
+    <ul class="keys"><li class="dir-x">Along the building (X)</li><li class="dir-y">Across the building (Y)</li></ul>
+    <input id="fit" class="slide" type="range" min="0" max="100" value="0" aria-label="From before to after retrofitting">
+    <div class="ends" aria-hidden="true"><b>Before</b><b>After</b></div>
+    <p class="cmp-say" id="fit-say" aria-live="polite"></p><p class="cmp-note">Curves read from Figures 4-1 and 4-2 of the thesis. Only the two ends are analysis results; the positions between them are animation.</p>
+  </div>
+  <div id="cmp-models" hidden>
+    <div class="charts">{kobe.map((k) => <figure><svg viewBox="0 0 360 160" role="img" aria-label={`Top movement of the ${k.storeys}-storey building over 15 seconds of the Kobe record`}><path class="axis" d="M0 80H360"/><path class="was" d={k.soil.d}/>{models.map(([key]) => <path class={`now m-${key}`} d={(k as any)[key].d}/>)}</svg><figcaption><b>{k.storeys} storeys</b><span>scale ±{k.range} cm</span></figcaption></figure>)}</div>
+    <input id="model" class="slide" type="range" min="0" max="3" step="1" value="0" aria-label="Model" aria-valuetext="A, Soil">
+    <div class="ends four">{models.map(([, l, t, say], i) => <button type="button" data-i={i} data-say={say}><b>{l}</b> {t}</button>)}</div>
+    <p class="cmp-say" id="model-say" aria-live="polite"></p><p class="cmp-note">Movement of the top of each building in the 1995 Kobe record, seconds 5 to 20. Grey is model A. Traced from Figures 4 to 6 of the paper.</p>
+  </div>
+</div>

@@ -8,6 +8,9 @@ export const site = {
   location: 'Dhaka, Bangladesh',
 };
 
+// Offered on the writing page. Any other tag can be typed there too, and visitors see only tags that have posts.
+export const starterTags = ['civil-engineering', 'travel', 'adventure', 'science', 'math', 'digital-drawing', 'research', 'technical-writing'];
+
 // A profile with an empty url is left off the site.
 export const profiles = [
   { name: 'ORCID', url: 'https://orcid.org/0009-0001-5497-3460', label: '0009-0001-5497-3460' },

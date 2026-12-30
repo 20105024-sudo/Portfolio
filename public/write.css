@@ -1,0 +1,7 @@
+.plain{display:flex;align-items:center;min-height:2.75rem;text-decoration:underline!important}.band{padding-top:clamp(1.5rem,3vw,3rem)}h1{font-size:clamp(1.8rem,1.4rem + 1.4vw,2.6rem)}
+.gate{max-width:26rem;margin:4vh auto 0;display:grid;gap:1.6rem}form.f.one,.f.one{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem}
+.desk-top{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;margin-bottom:1.5rem}#demo,#w-status{margin-bottom:1.25rem}
+.btn.small{min-height:2.75rem;padding:.3rem 1rem;font-size:.97rem}.gap{gap:.5rem;margin-top:.5rem}.tag-in{flex:1 1 10rem;width:auto}.chip.quiet{border-style:dashed;color:var(--soft)}
+.rows>li{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;justify-content:space-between;align-items:center;padding:1.1rem 0;border-top:1px solid var(--line)}.rows>li>div:first-child{flex:1 1 20rem}.rows strong{font-size:1.1rem}.pre{white-space:pre-line;overflow-wrap:anywhere;margin-top:.4rem}#v-comments h1,#v-inbox h1{margin-bottom:1.5rem}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,3vw,3rem);align-items:start;margin-top:1rem}#p-body{min-height:26rem;margin-top:.6rem;line-height:1.55}.sheet{border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,2.5vw,2rem);display:grid;gap:1rem;overflow-wrap:anywhere}
+@media(max-width:900px){.editor{grid-template-columns:minmax(0,1fr)}}

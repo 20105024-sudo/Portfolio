@@ -1,0 +1,47 @@
+---
+// The private writing page. It is not linked anywhere and asks search engines to stay away; the database does the real guarding.
+import { samples } from '../../samples';
+import { database, starterTags } from '../../site.config';
+const root = '../', wired = !!database.url;
+const csp = ["default-src 'none'", "script-src 'self'", "style-src 'self'", "font-src 'self'", `img-src 'self' data: ${database.url}`.trim(), `connect-src ${database.url || "'none'"}`, "form-action 'none'", "base-uri 'none'", "object-src 'none'", 'upgrade-insecure-requests'].join('; ');
+const posts = wired ? [] : samples;
+const safe = (x: unknown) => JSON.stringify(x).replace(/</g, '\\u003c');
+const tools = [['heading', 'Heading'], ['bold', 'Bold'], ['italic', 'Italic'], ['list', 'List'], ['quote', 'Quote'], ['link', 'Link'], ['picture', 'Picture']];
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content={csp}>
+<title>Write | Rubyat Hasan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#14574f">
+<link rel="icon" type="image/svg+xml" href={`${root}icon.svg`}><link rel="apple-touch-icon" href={`${root}icon-180.png`}><link rel="stylesheet" href={`${root}site.css`}><link rel="stylesheet" href={`${root}write.css`}>
+</head>
+<body data-db-url={database.url} data-db-key={database.publishableKey} data-root={root}>
+<header class="top gut"><div class="wrap"><a class="brand" href={`${root}index.html`}><img src={`${root}logo.svg`} width="50" height="46" alt="">Rubyat Hasan</a><a class="plain" href={`${root}blog/index.html`}>See the blog</a></div></header>
+<main class="band"><div class="wrap">
+  <noscript><p>This page needs JavaScript.</p></noscript>
+  <section id="login" class="gate" hidden><h1>Sign in to write</h1>
+    <form id="login-form" class="f one"><label>Email<input id="l-email" type="email" autocomplete="username" required></label><label>Password<input id="l-pass" type="password" autocomplete="current-password" required></label><button class="btn" type="submit">Sign in</button><p id="l-status" class="status err" role="status"></p></form></section>
+  <section id="desk" hidden>
+    <p id="demo" class="next" hidden>This is a preview of your writing page. You can try everything, but nothing is saved.</p>
+    <div class="desk-top"><div class="cmp-tabs" role="group" aria-label="Sections"><button type="button" data-view="posts" aria-pressed="true">Posts</button><button type="button" data-view="comments" aria-pressed="false">Comments</button><button type="button" data-view="inbox" aria-pressed="false">Messages</button></div><button id="out" class="btn line small" type="button">Sign out</button></div>
+    <p id="w-status" class="status" role="status"></p>
+    <div class="view" id="v-posts"><div class="desk-top"><h1>Posts</h1><button class="btn pop" id="p-new" type="button">New post</button></div><ul class="rows" id="list"></ul></div>
+    <div class="view" id="v-edit" hidden>
+      <p class="soft" id="p-state"></p>
+      <div class="editor"><div class="f one">
+        <label>Title<input id="p-title" maxlength="160"></label>
+        <label><span>Short summary <i>(shown in the list)</i></span><input id="p-summary" maxlength="320"></label>
+        <div><label for="p-tag">Hashtags</label><div class="row gap" id="p-tags"></div><div class="row gap"><input id="p-tag" class="tag-in" maxlength="40" placeholder="Type your own"><button class="btn line small" type="button" id="p-addtag">Add</button></div><div class="row gap" id="p-more"></div></div>
+        <div><label for="p-body">Post</label><div class="row gap" role="group" aria-label="Formatting">{tools.map(([k, t]) => <button class="btn line small" type="button" data-tool={k}>{t}</button>)}</div><textarea id="p-body" maxlength="60000" spellcheck="true"></textarea><input id="p-file" type="file" accept="image/jpeg,image/png,image/webp" hidden></div>
+        <label><span>Web address <i>(made from the title)</i></span><input id="p-slug" maxlength="90" autocapitalize="none" spellcheck="false"></label>
+        <div class="row"><button class="btn" id="p-publish" type="button">Publish</button><button class="btn line" id="p-draft" type="button">Save draft</button></div>
+      </div><div class="sheet"><p class="soft">How it will look</p><div class="prose" id="p-preview"></div></div></div>
+    </div>
+    <div class="view" id="v-comments" hidden><h1>Comments</h1><ul class="rows" id="comments-list"></ul></div>
+    <div class="view" id="v-inbox" hidden><h1>Messages</h1><ul class="rows" id="inbox-list"></ul></div>
+  </section>
+</div></main>
+<script is:inline type="application/json" id="starter-tags" set:html={safe(starterTags)}></script>
+{posts.length > 0 && <script is:inline type="application/json" id="samples" set:html={safe(posts)}></script>}
+<script is:inline src={`${root}post.js`}></script><script is:inline src={`${root}write.js`}></script>
+</body></html>
