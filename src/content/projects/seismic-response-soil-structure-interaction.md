@@ -22,3 +22,5 @@ I developed the six and ten-storey structural models with soil-structure interac
 ## Paper
 
 M. Hasan, A. K. M. R. H. Apu, S. Datta and M. S. Kabir, "Comparison of Seismic Responses of RC Structures for Varying Support Conditions and Soil-Structure Interaction in Bangladesh", International Conference on Civil Engineering Research & Innovations (ICCEI 2025), Rajshahi University of Engineering & Technology. Paper ID 1231.
+
+[Read the paper on ResearchGate](https://www.researchgate.net/publication/404912445_Comparison_of_Seismic_Responses_of_RC_Structures_for_Varying_Support_Conditions_and_Soil-Structure_Interaction_in_Bangladesh)

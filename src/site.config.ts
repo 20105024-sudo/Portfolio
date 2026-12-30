@@ -11,7 +11,7 @@ export const site = {
 // A profile with an empty url is left off the site.
 export const profiles = [
   { name: 'ORCID', url: 'https://orcid.org/0009-0001-5497-3460', label: '0009-0001-5497-3460' },
-  { name: 'ResearchGate', url: '', label: 'Publications' },
+  { name: 'ResearchGate', url: 'https://www.researchgate.net/profile/Akm-Apu', label: 'Akm-Apu' },
   { name: 'Google Scholar', url: '', label: 'Citations' },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/rubyat-hasan-ce/', label: 'rubyat-hasan-ce' },
 ].filter((p) => p.url);
