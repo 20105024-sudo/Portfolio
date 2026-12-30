@@ -7,8 +7,7 @@ A static Astro site. The forms, comments and blog use functions in a Supabase da
    Then open SQL Editor and run `database/setup.sql`, `private/cv-upload.sql` and `private/blog-drafts.sql` (made by `node scripts/build-blog-seed.mjs`). The first file makes the only account the owner.
    Last, in the Authentication sign-in settings, turn off "Allow new users to sign up".
 2. Copy the project URL and the **publishable** key into `src/site.config.ts`. Never use the secret key.
-3. In the repository's Settings > Pages, choose GitHub Actions as the source and tick Enforce HTTPS. Do this **before** the next step: with the old "Deploy from a branch" setting, GitHub would publish the source files instead of the site.
-4. Merge to `main`. The workflow builds and publishes the site.
+3. Publish: `npx astro build`, copy everything in `dist` to the `main` branch with an empty `.nojekyll` file, and push. GitHub Pages serves `main` directly.
 
 ## Look after it
 - **Blog:** open `/write/` on the site and sign in. Write, add hashtags and pictures, then save a draft or publish. The post appears at once, with no rebuild. The blog shows only hashtags that have a published post.
@@ -26,7 +25,7 @@ A static Astro site. The forms, comments and blog use functions in a Supabase da
 - Each visitor can send 8 messages an hour, 400 a day are accepted in total, and a hidden field catches simple bots.
 - A content security policy lets pages run only this site's own scripts and contact only the database.
 - Turn on two-factor sign-in for GitHub, Supabase and the domain registrar. Those accounts control the site.
-- `npm audit` reports issues in svgo's parsers, a build tool that Astro depends on. Nothing from it is in the published pages. Dependabot will offer the fix when Astro has it.
+- `npm audit` reports issues in svgo's parsers, a build tool that Astro depends on. Nothing from it is in the published pages.
 
 ## Test
 `npx astro build`, serve `dist`, then `BASE=http://127.0.0.1:4401 node tests/site.test.mjs`.
