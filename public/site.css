@@ -1,8 +1,8 @@
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{color-scheme:light;--bg:#fff;--ink:#152422;--soft:#53645f;--line:#d2dcd9;--concrete:#edf2f1;--panel:#fff;--brick:#14574f;--brick-deep:#0d3c38;--link:#14605a;--pop:#e8c468;--ok:#1d6b3a;--err:#a31621}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1716;--ink:#eef3ef;--soft:#adbbb2;--line:#33433f;--concrete:#162120;--panel:#0f1716;--brick:#14574f;--brick-deep:#082724;--link:#86d1c3;--ok:#7fd49c;--err:#ff9d9d}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0f1716;--ink:#eef3ef;--soft:#adbbb2;--line:#33433f;--concrete:#162120;--panel:#0f1716;--brick:#14574f;--brick-deep:#082724;--link:#86d1c3;--ok:#7fd49c;--err:#ff9d9d}
+:root{color-scheme:light;--bg:#fff;--ink:#152422;--soft:#465651;--line:#d2dcd9;--concrete:#edf2f1;--panel:#fff;--brick:#14574f;--brick-deep:#0d3c38;--link:#14605a;--pop:#e8c468;--ok:#1d6b3a;--err:#a31621;--grid:#14574f12;--grid2:#14574f1f;--glow:#bfe3da;--glow2:#d9efe9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1716;--ink:#eef3ef;--soft:#adbbb2;--line:#33433f;--concrete:#162120;--panel:#0f1716;--brick:#14574f;--brick-deep:#082724;--link:#86d1c3;--ok:#7fd49c;--err:#ff9d9d;--grid:#86d1c30d;--grid2:#86d1c317;--glow:#14574f99;--glow2:#0d3c38}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1716;--ink:#eef3ef;--soft:#adbbb2;--line:#33433f;--concrete:#162120;--panel:#0f1716;--brick:#14574f;--brick-deep:#082724;--link:#86d1c3;--ok:#7fd49c;--err:#ff9d9d;--grid:#86d1c30d;--grid2:#86d1c317;--glow:#14574f99;--glow2:#0d3c38}
 *{box-sizing:border-box;min-width:0}
 html{font-size:16px;font-size:clamp(16px,.55vw + 9px,34px);scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;overflow-x:clip}
@@ -42,7 +42,7 @@ header.top{position:sticky;top:0;z-index:10;background:var(--bg);color:var(--ink
 .trace{height:2.8rem;width:100%;margin-top:.6rem}.trace path{fill:none;stroke:var(--pop);stroke-width:2;vector-effect:non-scaling-stroke}.trace path:first-child{stroke:#ffffff59}
 @media(max-width:760px){.hero .say{width:auto;min-height:0;padding:2rem 0}.hero .me{position:relative;width:auto;aspect-ratio:1/1}.ground .wrap{grid-template-columns:minmax(0,1fr)}}
 
-.about{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:clamp(1.75rem,5vw,5rem);align-items:start}.about img{border-radius:1rem;width:100%;aspect-ratio:1;object-fit:cover}.about .txt{display:grid;gap:1.1rem}
+.about{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:clamp(1.75rem,5vw,5rem);align-items:start}.about img{border-radius:1rem;width:100%;aspect-ratio:1;object-fit:cover}.about .txt{display:grid;gap:1.1rem}.who .links{margin-top:1rem}
 .next{background:#cfe6e1;color:#0d3c38;padding:1rem 1.2rem;border-radius:.8rem;font-weight:600;line-height:1.4}
 .tags{display:flex;flex-wrap:wrap;gap:.5rem}.tags li{border:1px solid var(--line);background:var(--panel);padding:.35rem .9rem;border-radius:99rem;font-size:.97rem}
 @media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:15rem}}
@@ -112,3 +112,13 @@ footer.end{background:var(--brick-deep);color:#fff;padding-top:2.2rem;padding-bo
 .aim{position:fixed;left:-24px;top:-24px;width:48px;height:48px;max-width:none;z-index:30;pointer-events:none;opacity:0;transition:opacity .2s}.aim.on{opacity:1}.aim.typing{opacity:0}
 .aim g{transition:transform .25s cubic-bezier(.2,.8,.3,1)}.aim path{fill:none;stroke-width:2;stroke:#e8c468}.aim .under{stroke:#0d3c38;stroke-width:4.5}.aim.hot{opacity:.45}.aim.hot g{transform:rotate(45deg) scale(1.3)}.aim.down g{transform:scale(.7)}
 @media print{.aim{display:none}}
+
+/* Page background: drawing-sheet grid (24px, heavier every fifth line) over soft teal light */
+.hero .open,.band,.ground,footer.end{--lines:linear-gradient(var(--grid2) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,var(--grid2) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px}
+.hero .open{background:var(--lines),radial-gradient(60rem 34rem at 0 100%,var(--glow),transparent 72%),var(--bg)}
+.band{background:var(--lines),radial-gradient(56rem 36rem at 100% 0,var(--glow),transparent 72%),radial-gradient(46rem 34rem at 0 100%,var(--glow2),transparent 72%),var(--bg)}
+.band.concrete{background:var(--lines),linear-gradient(160deg,var(--concrete),var(--glow2)),var(--concrete)}
+.band.brick,.ground,footer.end{--grid:#ffffff0a;--grid2:#ffffff14}
+.band.brick,.ground{background:var(--lines),radial-gradient(60rem 40rem at 100% 0,#18695e,transparent 70%),linear-gradient(160deg,var(--brick),var(--brick-deep)),var(--brick)}
+footer.end{background:var(--lines),var(--brick-deep)}
+@media print{.band,.hero .open{background:none}}

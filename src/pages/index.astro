@@ -30,7 +30,8 @@ const interests = ['Seismic performance assessment', 'Retrofitting of RC buildin
 </section>
 
 <section class="band" id="about"><div class="wrap about">
-  <img src="./images/portrait.jpg" width="900" height="900" alt={`Portrait of ${site.name}`}>
+  <div class="who"><img src="./images/portrait.jpg" width="900" height="900" alt={`Portrait of ${site.name}`}>
+    <ul class="links">{profiles.map((p) => <li><a href={p.url}><b>{p.name}</b><span>{p.label}</span></a></li>)}</ul></div>
   <div class="txt">
     <h2>From Dhaka's building sites to structural dynamics</h2>
     <p>I chose civil engineering because I wanted to understand how reinforced concrete buildings behave in earthquakes, and how existing buildings in crowded cities like Dhaka can be strengthened.</p>
