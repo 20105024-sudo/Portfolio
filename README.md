@@ -1,1 +1,3 @@
-# 20105024-sudo.github.io
+# rubyat.me
+
+The published files of the website.
