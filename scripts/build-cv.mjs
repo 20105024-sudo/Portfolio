@@ -11,10 +11,10 @@ const sec = (t, h) => `<section><h2>${t}</h2>${h}</section>`;
 const contact = [site.location, site.email, site.whatsappLabel, 'rubyat.me', ...profiles.map((p) => `${p.name}: ${p.label}`)].filter(Boolean);
 const html = `<!doctype html><html lang="en"><meta charset="utf-8"><title>${site.name} CV</title><style>
 @font-face{font-family:A;src:url(data:font/ttf;base64,${font(400)});font-weight:400}@font-face{font-family:A;src:url(data:font/ttf;base64,${font(700)});font-weight:700}
-@page{size:A4;margin:12mm 15mm}*{margin:0;padding:0;box-sizing:border-box}body{font:9.2pt/1.36 A;color:#17231d}
-header{display:grid;grid-template-columns:1fr 26mm;gap:8mm;align-items:center;border-bottom:1.2mm solid #1f4d3a;padding-bottom:5mm}header img{width:26mm}
-h1{font-size:21pt;line-height:1.1;letter-spacing:-.01em}header p{color:#55635b;margin-top:1.5mm}h2{font-size:12.5pt;color:#1f4d3a;margin:4mm 0 1.4mm;break-after:avoid}
-.i{display:grid;grid-template-columns:36mm 1fr;gap:4mm;margin-bottom:1.5mm;break-inside:avoid}.i>span{color:#55635b}.i p{color:#33413a}ul{padding-left:4mm}
+@page{size:A4;margin:12mm 15mm}*{margin:0;padding:0;box-sizing:border-box}body{font:9.2pt/1.36 A;color:#152422}
+header{display:grid;grid-template-columns:1fr 26mm;gap:8mm;align-items:center;border-bottom:1.2mm solid #14574f;padding-bottom:5mm}header img{width:26mm}
+h1{font-size:21pt;line-height:1.1;letter-spacing:-.01em}header p{color:#53645f;margin-top:1.5mm}h2{font-size:12.5pt;color:#14574f;margin:4mm 0 1.4mm;break-after:avoid}
+.i{display:grid;grid-template-columns:36mm 1fr;gap:4mm;margin-bottom:1.5mm;break-inside:avoid}.i>span{color:#53645f}.i p{color:#2f413d}ul{padding-left:4mm}
 </style><body><header><div><h1>${site.name}</h1><p><b>Civil engineer. Admitted to the M.Sc. in Civil Engineering, TU Darmstadt</b></p><p>${contact.map(esc).join(' &nbsp;|&nbsp; ')}</p></div><img src="data:image/jpeg;base64,${photo}"></header>
 ${sec('Profile', '<p>Civil engineer with experience in the structural analysis and design of residential and commercial buildings in Dhaka. Bachelor thesis and conference paper on the seismic performance and retrofitting of reinforced concrete buildings. Research interests: seismic assessment, retrofitting, soil-structure interaction, structural dynamics and structural health monitoring.</p>')}
 ${sec('Experience', jobs.map((j) => item(j.when, j.title, j.place, j.did)).join(''))}
