@@ -5,12 +5,12 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { jobs, education, awards, roles, training, skills } from '../src/profile.ts';
 import { site, profiles } from '../src/site.config.ts';
 const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
-const photo = readFileSync('public/images/portrait.jpg').toString('base64'), font = readFileSync('public/fonts/archivo.woff2').toString('base64');
+const photo = readFileSync('scripts/cv-assets/portrait.jpg').toString('base64'), font = (w) => readFileSync(`scripts/cv-assets/archivo-${w}.ttf`).toString('base64');
 const item = (when, title, detail, list = []) => `<div class="i"><span>${esc(when)}</span><div>${title ? `<b>${esc(title)}</b>` : ''}${detail ? `<p>${esc(detail)}</p>` : ''}${list.length ? `<ul>${list.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}</div></div>`;
 const sec = (t, h) => `<section><h2>${t}</h2>${h}</section>`;
 const contact = [site.location, site.email, site.whatsappLabel, 'rubyat.me', ...profiles.map((p) => `${p.name}: ${p.label}`)].filter(Boolean);
 const html = `<!doctype html><html lang="en"><meta charset="utf-8"><title>${site.name} CV</title><style>
-@font-face{font-family:A;src:url(data:font/woff2;base64,${font});font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:A;src:url(data:font/ttf;base64,${font(400)});font-weight:400}@font-face{font-family:A;src:url(data:font/ttf;base64,${font(700)});font-weight:700}
 @page{size:A4;margin:12mm 15mm}*{margin:0;padding:0;box-sizing:border-box}body{font:9.2pt/1.36 A;color:#1e1916}
 header{display:grid;grid-template-columns:1fr 26mm;gap:8mm;align-items:center;border-bottom:1.2mm solid #a5341c;padding-bottom:5mm}header img{width:26mm}
 h1{font-size:21pt;line-height:1.1;letter-spacing:-.01em}header p{color:#5e554e;margin-top:1.5mm}h2{font-size:12.5pt;color:#96301a;margin:4mm 0 1.4mm;break-after:avoid}
@@ -33,6 +33,6 @@ mkdirSync('private', { recursive: true });
 const path = process.env.CHROME || ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync);
 const b = await chromium.launch(path ? { executablePath: path } : { channel: 'chrome' });
 const p = await b.newPage(); await p.setContent(html); await p.evaluate(() => document.fonts.ready);
-const pdf = await p.pdf({ path: 'private/A_K_M_Rubyat_Hasan_Apu_CV.pdf', preferCSSPageSize: true, printBackground: true }); await b.close();
+const pdf = await p.pdf({ path: 'private/A_K_M_Rubyat_Hasan_Apu_CV.pdf', preferCSSPageSize: true, printBackground: true, tagged: false, outline: false }); await b.close();
 writeFileSync('private/cv-upload.sql', `-- Run in Supabase after setup.sql, and again whenever the CV changes.\ninsert into private.cv_file (only_one, filename, content) values (true, 'A_K_M_Rubyat_Hasan_Apu_CV.pdf', '${pdf.toString('base64')}')\non conflict (only_one) do update set filename = excluded.filename, content = excluded.content;\n`);
 console.log(`CV: ${Math.round(pdf.length / 1024)} KB`);
