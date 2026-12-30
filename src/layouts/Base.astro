@@ -1,5 +1,6 @@
 ---
 import { site, profiles, database } from '../site.config';
+import Art from '../components/Art.astro';
 import CvDialog from '../components/CvDialog.astro';
 interface Props { title: string; description: string; root?: string; path?: string; index?: boolean; scripts?: string[] }
 const { title, description, root = './', path = '/', index = true, scripts = [] } = Astro.props;
@@ -39,6 +40,7 @@ const nav = [['projects', 'Projects'], ['research', 'Research'], ['experience', 
   </ul></nav>
 </div></header>
 <main id="main"><slot /></main>
+<Art name="skyline" />
 <footer class="end gut"><div class="wrap">
   <p>© {new Date().getFullYear()} {site.name}</p>
   <ul>{profiles.map((p) => <li><a href={p.url}>{p.name}</a></li>)}<li><a href={`${root}card/index.html`}>Visiting card</a></li><li><a href={`${root}privacy/index.html`}>Privacy</a></li></ul>

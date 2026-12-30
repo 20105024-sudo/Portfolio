@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Drawing from '../components/Drawing.astro';
+import Art from '../components/Art.astro';
 import Frames from '../components/Frames.astro';
 import { site, profiles } from '../site.config';
 import { jobs, education, awards, roles, training, skills } from '../profile';
@@ -27,7 +28,7 @@ const interests = ['Seismic performance assessment', 'Retrofitting of RC buildin
   </div></div>
 </section>
 
-<section class="band" id="about"><div class="wrap about">
+<section class="band" id="about"><div class="wrap about has-art">
   <div class="who"><span class="frame"><img src="./images/portrait.jpg" width="900" height="900" alt={`Portrait of ${site.name}`}></span>
     <ul class="links">{profiles.map((p) => <li><a href={p.url}><b>{p.name}</b><span>{p.label}</span></a></li>)}</ul></div>
   <div class="txt">
@@ -38,6 +39,7 @@ const interests = ['Seismic performance assessment', 'Retrofitting of RC buildin
     <p class="next">Admitted to the M.Sc. in Civil Engineering at TU Darmstadt, Germany, for the Summer Semester 2027.</p>
     <ul class="tags" aria-label="Research interests">{interests.map((t) => <li>{t}</li>)}</ul>
   </div>
+  <Art name="crane" />
 </div></section>
 
 <section class="band concrete" id="projects"><div class="wrap">
@@ -57,7 +59,8 @@ const interests = ['Seismic performance assessment', 'Retrofitting of RC buildin
   </article>)}</div>
 </div></section>
 
-<section class="band" id="research"><div class="wrap">
+<section class="band" id="research"><div class="wrap has-art">
+  <Art name="level" />
   <div class="head"><h2>Research</h2></div>
   <ul class="papers">
       <li><p class="soft">Conference paper, December 2025. Second author</p>
@@ -71,7 +74,8 @@ const interests = ['Seismic performance assessment', 'Retrofitting of RC buildin
   </ul>
 </div></section>
 
-<section class="band" id="experience"><div class="wrap">
+<section class="band" id="experience"><div class="wrap has-art">
+  <Art name="column" />
   <div class="head"><h2>Experience</h2></div>
   <ul class="time">{jobs.map((j) => <li><p class="when">{j.when}</p><div class="what"><h3>{j.title}</h3><p class="soft">{j.place}</p><ul>{j.did.map((d) => <li>{d}</li>)}</ul></div></li>)}</ul>
   <h3 class="sub">Education</h3>

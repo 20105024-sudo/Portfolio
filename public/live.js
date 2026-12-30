@@ -16,6 +16,12 @@
     $$('.frame,.work .draw').forEach((n) => mid.observe(n));
   }
 
+  // A truck crosses the bridge above the footer once, when it comes into view
+  const sky = $('.skyline'), truck = $('.skyline .truck');
+  if (truck && truck.animate && window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); truck.animate([{ transform: 'translateX(-330px)', opacity: 0 }, { transform: 'translateX(-300px)', opacity: 1, offset: 0.05 }, { transform: 'translateX(0)', opacity: 1 }], { duration: 6000, easing: 'ease-out' }); } }, { threshold: 0.6 }).observe(sky);
+  }
+
   // Photos and drawings open large, with next and previous
   const pics = $$('.event img, .shots img, .prose .pic img');
   if (pics.length && window.HTMLDialogElement && HTMLDialogElement.prototype.showModal) {

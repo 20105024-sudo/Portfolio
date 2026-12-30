@@ -105,6 +105,13 @@ footer.end{background:var(--brick-deep);color:#fff;padding-top:2.2rem;padding-bo
 @media print{header.top,dialog,form,.btn,#chat{display:none!important}}
 
 
+/* Engineering line drawings (src/art). Beside the text on wide screens only; the skyline shows on all. */
+.art{pointer-events:none}.art svg{width:100%;height:auto;overflow:visible}.art .t,.art .y-line{fill:none;stroke:var(--brick);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.art .thin{stroke-width:1.3}.art .y{fill:var(--pop);stroke:none}.art .y-line{stroke:var(--pop);stroke-width:3;stroke-dasharray:8 7}
+.has-art{position:relative}.has-art>.art{display:none;position:absolute}.about .tags{max-width:42rem}
+@media(min-width:1250px){.has-art>.art{display:block}.art.crane{right:0;bottom:0;width:11rem}.art.level{right:0;top:0;width:15rem}.art.column{right:0;top:0;width:13rem}#research .papers{max-width:56rem}}
+.art.skyline{line-height:0;padding-top:1rem}.art.skyline svg{height:clamp(5rem,9vw,11rem)}
+@media(prefers-reduced-motion:no-preference){.hook{transform-origin:184px 70px;animation:hook 6s ease-in-out infinite alternate}@keyframes hook{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}}
+
 /* Photos: one frame that clips, one picture that grows inside it */
 .frame{display:block;overflow:hidden;border-radius:1rem}.frame img{width:100%}
 .event{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.068fr) minmax(0,.8fr);gap:1.5rem;margin:clamp(2.5rem,4vw,4rem) 0}.event figcaption{margin-top:.8rem;font-size:.97rem;line-height:1.45;color:var(--soft)}
@@ -131,4 +138,4 @@ a,button,summary,label,.can-zoom,.frames .touch,.board .m,.board .hit,.board .jo
 }
 .glow{position:fixed;left:-2rem;top:-2rem;width:4rem;height:4rem;z-index:30;pointer-events:none;opacity:0;transition:opacity .25s}.glow.on{opacity:1}.glow.typing{opacity:0}
 .glow::before{content:"";display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#f5b80085,#f5b8003d 32%,#f5b80000 68%);transform:scale(.7);transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .35s}.glow.hot::before{transform:scale(1.1);opacity:.6}
-@media print{.glow{display:none}}
+@media print{.glow,.art{display:none}}
