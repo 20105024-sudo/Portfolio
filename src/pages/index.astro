@@ -49,8 +49,8 @@ const interests = ['Seismic performance assessment', 'Retrofitting of RC buildin
     <p class="when soft">{p.data.context}. {p.data.date}</p>
     <p class="sum">{p.data.summary}</p>
   </article>)}</div>
-  <h3 class="sub">Building models in Revit</h3>
-  <div class="work two">{projects.filter((p) => p.data.group === 'model').map((p) => <article>
+  <h3 class="sub">Building drawings and 3D models</h3>
+  <div class="work two">{projects.filter((p) => p.data.group === 'building').map((p) => <article>
     <Drawing p={p.data} root="./" />
     <h3><a href={`./projects/${p.id}/index.html`}>{p.data.title}</a></h3>
     <p class="when soft">{p.data.context}. {p.data.date}</p>

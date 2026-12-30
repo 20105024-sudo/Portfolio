@@ -2,8 +2,8 @@
 title: Four-storey commercial building
 summary: Architectural and structural drawing sets for an angled corner plan, from floor plans to raft and shear wall reinforcement.
 date: January 2026
-order: 5
-group: model
+order: 7
+group: building
 context: Training project, CADD CORE
 tools: [Revit Architecture, Revit Structure]
 cover: commercial-building.jpg

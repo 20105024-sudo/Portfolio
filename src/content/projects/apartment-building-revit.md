@@ -2,8 +2,8 @@
 title: Eight-storey apartment building
 summary: A residential building with ground floor parking, modelled as architecture and as a reinforced concrete frame.
 date: September 2026
-order: 6
-group: model
+order: 8
+group: building
 context: Training project, CADD CORE
 tools: [Revit Architecture, Revit Structure]
 cover: apartment-structure.jpg

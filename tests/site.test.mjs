@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 const BASE = process.env.BASE || 'http://127.0.0.1:4401', WIRED = process.env.WIRED, OUT = process.env.OUT;
 const b = await chromium.launch({ executablePath: process.env.CHROME || ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync) });
 let bad = 0; const ok = (n, v, x = '') => { if (!v) bad++; console.log(v ? 'ok  ' : 'FAIL', n, x); };
-const pages = ['/index.html', '/play/index.html', '/card/index.html', '/privacy/index.html', '/404.html', '/projects/amphibious-house/index.html', '/projects/retrofitting-rc-building/index.html', '/projects/seismic-response-soil-structure-interaction/index.html', '/projects/multi-storey-rc-building-bnbc-2020/index.html', '/projects/commercial-building-revit/index.html', '/projects/apartment-building-revit/index.html'];
+const pages = ['/index.html', '/play/index.html', '/card/index.html', '/privacy/index.html', '/404.html', '/projects/amphibious-house/index.html', '/projects/retrofitting-rc-building/index.html', '/projects/seismic-response-soil-structure-interaction/index.html', '/projects/multi-storey-rc-building-bnbc-2020/index.html', '/projects/commercial-building-revit/index.html', '/projects/apartment-building-revit/index.html', '/projects/residential-building-render/index.html', '/projects/brick-building/index.html'];
 const sizes = { phone: [360, 740], iphone: [390, 844], tablet: [768, 1024], ipadwide: [1024, 768], laptop: [1366, 768], tv: [1920, 1080], tv4k: [3840, 2160] };
 await Promise.all(Object.entries(sizes).map(async ([n, [width, height]]) => {
   const p = await b.newPage({ viewport: { width, height }, reducedMotion: 'reduce', colorScheme: n === 'iphone' ? 'dark' : 'light' }), errs = [];
