@@ -1,0 +1,12 @@
+---
+// Three shear frames. Geometry must match public/site.js.
+const H = 40, W = 104, BASE = 424;
+const frames = [[3, 44], [6, 226], [10, 424]];
+---
+<svg class="frames" viewBox="0 0 600 440" role="img" aria-label="Three concrete frames, three, six and ten storeys tall, that sway when the ground shakes">
+{frames.map(([n, x]) => <g data-n={n} data-x={x}>
+  <rect class="base" x={x - 16} y={BASE} width={W + 32} height="16" />
+  {Array.from({ length: n }, (_, i) => [0, 1, 2].map((c) => <path class="col" d={`M${x + c * W / 2} ${BASE - i * H}V${BASE - (i + 1) * H}`} />))}
+  {Array.from({ length: n }, (_, i) => <rect class="slab" x={x - 9} y={BASE - (i + 1) * H - 4} width={W + 18} height="8" />)}
+</g>)}
+</svg>

@@ -1,0 +1,10 @@
+<svg viewBox="0 0 640 420" role="img" aria-label="Schematic: a house on a buoyant base, held by guide posts, floating on flood water" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 250H640V420H0Z" fill="#7fa3ad"/><path d="M0 380C150 366 260 372 400 378S560 392 640 376V420H0Z" fill="#57483d"/>
+<path d="M150 378V96M490 378V96" stroke="var(--d-ink)" stroke-width="10" stroke-linecap="round"/>
+<path d="M168 232H472V286Q472 292 466 292H174Q168 292 168 286Z" fill="var(--d-pop)"/>
+<rect x="200" y="132" width="240" height="100" fill="var(--d-main)"/><path d="M176 136L320 54L464 136Z" fill="var(--d-ink)"/>
+<rect x="222" y="158" width="52" height="42" fill="var(--d-fill)"/><rect x="366" y="158" width="52" height="42" fill="var(--d-fill)"/><rect x="298" y="158" width="44" height="74" fill="var(--d-fill)"/>
+<g fill="none" stroke="var(--d-ink)" stroke-width="5"><rect x="138" y="244" width="30" height="16" rx="4"/><rect x="472" y="244" width="30" height="16" rx="4"/></g>
+<path d="M0 252C40 244 60 260 100 252S130 248 136 250M504 252C540 244 580 260 640 250" fill="none" stroke="var(--d-fill)" stroke-width="4"/>
+<path d="M560 352V302M548 316l12-14 12 14" stroke="var(--d-ink)" stroke-width="4" fill="none"/>
+<g font-size="25" fill="var(--d-ink)"><text x="12" y="116">Guide post</text><text x="240" y="330">Buoyant base</text><text x="526" y="290">Rises</text></g></svg>

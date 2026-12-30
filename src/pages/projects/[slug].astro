@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Drawing from '../../components/Drawing.astro';
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const root = '../../', d = p.data;
+---
+<Base title={`${d.title} | Rubyat Hasan`} description={d.summary} root={root} path={`/projects/${p.id}/`}>
+<article class="page">
+  <div class="band concrete"><div class="wrap"><p class="mb"><a href={`${root}index.html#projects`}>All projects</a></p><h1>{d.title}</h1><p class="intro">{d.summary}</p></div></div>
+  <div class="band"><div class="wrap"><div class="pair">
+    <div class="prose"><Drawing p={d} root={root} />{!d.cover && <p class="soft">Schematic drawing, not project data.</p>}<Content /></div>
+    <dl class="facts"><div><dt>When</dt><dd>{d.date}</dd></div><div><dt>Context</dt><dd>{d.context}</dd></div>{d.role && <div><dt>Role</dt><dd>{d.role}</dd></div>}{d.tools.length > 0 && <div><dt>Methods and tools</dt><dd>{d.tools.join(', ')}</dd></div>}
+    <div><a class="btn" href={`${root}index.html#contact`}>Ask about this project</a></div></dl>
+  </div>
+  {d.gallery.length > 0 && <div class="shots">{d.gallery.map((g) => <figure><img src={`${root}images/projects/${g.file}`} alt={g.caption} loading="lazy"><figcaption>{g.caption}</figcaption></figure>)}</div>}
+  </div></div>
+</article>
+</Base>

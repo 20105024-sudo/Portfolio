@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Truss bridge game | Rubyat Hasan" description="Draw a truss bridge, send a truck across and see which bars pull, push or break." root="../" path="/play/" scripts={['truss.js', 'game.js']}>
+<section class="band game page"><div class="wrap">
+  <h1>Build a bridge that holds</h1>
+  <p>Tap one joint, then another, to add a steel bar. Tap a bar to remove it. Keep within your steel, then send the truck.</p>
+  <div class="row levels" id="levels" role="group" aria-label="Level"></div>
+  <div class="board"><svg id="board" viewBox="0 0 960 470" role="group" aria-label="Bridge drawing board"></svg></div>
+  <p class="tell" id="tell" role="status"></p>
+  <div class="bar">
+    <button class="btn" type="button" id="test">Send the truck</button><button class="btn line" type="button" id="undo">Undo</button><button class="btn line" type="button" id="clear">Clear</button><button class="btn line" type="button" id="example">Show an example</button>
+    <div class="meter" id="meter"><span id="steel"></span><div><i id="fill"></i></div></div>
+  </div>
+  <p class="key"><span class="k1">Pulling (tension)</span><span class="k2">Pushing (compression)</span><span class="k3">Little or no force</span></p>
+  <p class="soft mt">How it works: each bar is a pin-ended truss member and the forces come from a small stiffness analysis at every truck position. Long bars carry less in compression because they buckle. It is a simplified teaching model, not a design tool.</p>
+</div></section>
+</Base>

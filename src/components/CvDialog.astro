@@ -1,0 +1,18 @@
+---
+const { root } = Astro.props;
+---
+<dialog id="cv" aria-labelledby="cv-title"><div class="dlg">
+  <header><h2 id="cv-title">Get my CV</h2><button class="x" type="button" data-close aria-label="Close">×</button></header>
+  <p>Tell me who you are and the PDF downloads straight away.</p>
+  <form class="f" id="cv-form" data-rpc="request_cv">
+    <label>Full name<input id="cv-name" name="name" autocomplete="name" required minlength="2" maxlength="100"></label>
+    <label>Email<input id="cv-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+    <label><span>Organisation or university <i>(optional)</i></span><input id="cv-org" name="organisation" autocomplete="organization" maxlength="150"></label>
+    <label><span>Phone or WhatsApp <i>(optional)</i></span><input id="cv-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+    <label class="full">Why would you like it?<select id="cv-purpose" name="purpose" required><option value="">Choose one</option><option>Job opportunity</option><option>Academic or research</option><option>Project enquiry</option><option>Other</option></select></label>
+    <label class="trap" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="check full"><input id="cv-ok" type="checkbox" required><span>You may store these details to handle my request, as described in the <a href={`${root}privacy/index.html`}>privacy note</a>.</span></label>
+    <button class="btn full" type="submit">Download CV</button>
+    <p class="status full" role="status"></p>
+  </form>
+</div></dialog>

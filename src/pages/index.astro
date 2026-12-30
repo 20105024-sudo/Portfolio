@@ -1,0 +1,126 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Drawing from '../components/Drawing.astro';
+import Frames from '../components/Frames.astro';
+import { site, profiles } from '../site.config';
+import { jobs, education, awards, roles, training, skills } from '../profile';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const interests = ['Seismic performance assessment', 'Retrofitting of RC buildings', 'Soil-structure interaction', 'Structural dynamics', 'Structural health monitoring'];
+---
+<Base title={`${site.name} | Civil engineer`} description="Civil engineer from Dhaka working on the seismic performance and retrofitting of reinforced concrete buildings. Projects, research, experience and contact.">
+<section class="hero" aria-label="Introduction">
+  <div class="gut"><div class="wrap">
+    <div class="say">
+      <h1>{site.name}</h1>
+      <p>Civil engineer. I study how reinforced concrete buildings behave in earthquakes, and how the ones already standing can be made stronger.</p>
+      <div class="row"><button class="btn pop" type="button" data-cv>Get my CV</button><a class="btn line" href="#projects">See projects</a></div>
+      <div class="profiles">{profiles.map((p) => <a href={p.url}>{p.name}</a>)}{site.email && <a href={`mailto:${site.email}`}>Email</a>}</div>
+    </div>
+    <div class="lab"><Frames /></div>
+  </div></div>
+  <div class="ground gut"><div class="wrap">
+    <div><button class="btn line" type="button" id="shake">Shake the ground</button>
+      <p class="note">A simplified shear-frame model with a made-up ground motion and exaggerated movement. Storeys turn yellow where they bend most.</p></div>
+    <div class="side"><div class="names"><span><b>3 storeys</b>0.3 s period</span><span><b>6 storeys</b>0.6 s period</span><span><b>10 storeys</b>1.0 s period</span></div>
+      <svg class="trace" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path></path><path></path></svg></div>
+  </div></div>
+</section>
+
+<section class="band" id="about"><div class="wrap about">
+  <img src="./images/portrait.jpg" width="624" height="624" alt={`Portrait of ${site.name}`}>
+  <div class="txt">
+    <h2>From Dhaka's building sites to structural dynamics</h2>
+    <p>I chose civil engineering because I wanted to understand how reinforced concrete buildings behave in earthquakes, and how existing buildings in crowded cities like Dhaka can be strengthened.</p>
+    <p>Since graduating from the University of Asia Pacific I have worked in two Dhaka practices on structural analysis and design in ETABS and STAAD.Pro under BNBC 2020, on drawings and design reports, and on site. That work showed me the limits of static methods when judging existing, damaged buildings. Nonlinear dynamic behaviour and measurement-based assessment are what I want to learn next.</p>
+    <p>In the longer term I intend to teach and research at a university in Bangladesh, and to apply these methods to the many buildings there that need reliable evaluation and affordable strengthening.</p>
+    <p class="next">Admitted to the M.Sc. in Civil Engineering at TU Darmstadt, Germany, for the Summer Semester 2027.</p>
+    <ul class="tags" aria-label="Research interests">{interests.map((t) => <li>{t}</li>)}</ul>
+  </div>
+</div></section>
+
+<section class="band concrete" id="projects"><div class="wrap">
+  <div class="head"><h2>Projects</h2></div>
+  <div class="work">{projects.map((p, i) => <article class={i === 0 ? 'lead' : ''}>
+    <Drawing p={p.data} root="./" />
+    <h3><a href={`./projects/${p.id}/index.html`}>{p.data.title}</a></h3>
+    <p class="when soft">{p.data.context}. {p.data.date}</p>
+    <p class="sum">{p.data.summary}</p>
+  </article>)}</div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+  <div class="head"><h2>Research</h2></div>
+  <div class="pair">
+    <ul class="papers">
+      <li><p class="soft">Conference paper, December 2025. Second author</p>
+        <h3>Comparison of Seismic Responses of RC Structures for Varying Support Conditions and Soil-Structure Interaction in Bangladesh</h3>
+        <p>M. Hasan, <strong>A. K. M. R. H. Apu</strong>, S. Datta and M. S. Kabir. International Conference on Civil Engineering Research & Innovations (ICCEI 2025), Rajshahi University of Engineering & Technology. Paper ID 1231.</p>
+        <p><a href="./projects/seismic-response-soil-structure-interaction/index.html">What the study did</a></p></li>
+      <li><p class="soft">B.Sc. group thesis, 2023. Supervised by Md. Nazmul Alam</p>
+        <h3>A Comprehensive Approach to Retrofitting RC Building Using Nonlinear Pushover Analysis</h3>
+        <p>Department of Civil Engineering, University of Asia Pacific.</p>
+        <p><a href="./projects/retrofitting-rc-building/index.html">What the thesis did</a></p></li>
+    </ul>
+    <div><h3 class="mb">Find me online</h3><ul class="links">{profiles.map((p) => <li><a href={p.url}><b>{p.name}</b><span>{p.label}</span></a></li>)}</ul></div>
+  </div>
+</div></section>
+
+<section class="band concrete" id="experience"><div class="wrap">
+  <div class="head"><h2>Experience</h2></div>
+  <ul class="time">{jobs.map((j) => <li><p class="when">{j.when}</p><div class="what"><h3>{j.title}</h3><p class="soft">{j.place}</p><ul>{j.did.map((d) => <li>{d}</li>)}</ul></div></li>)}</ul>
+  <h3 class="sub">Education</h3>
+  <ul class="time">{education.map((e) => <li><p class="when">{e.when}</p><div class="what"><h3>{e.title}</h3><p class="soft">{e.place}</p></div></li>)}</ul>
+</div></section>
+
+<section class="band brick" id="achievements"><div class="wrap">
+  <div class="head"><h2>Achievements</h2></div>
+  <ul class="wins">{awards.map((a) => <li><strong>{a.mark}</strong><h3>{a.title}</h3><p class="soft">{a.detail}</p></li>)}</ul>
+</div></section>
+<section class="band" aria-label="Leadership, training and skills"><div class="wrap">
+  <h3 class="sub first">Leadership and memberships</h3>
+  <ul class="cols">{roles.map((r) => <li><p><strong>{r.title}</strong></p><p class="soft">{r.detail}</p></li>)}</ul>
+  <h3 class="sub">Training and certificates</h3>
+  <ul class="cols">{training.map((r) => <li><p><strong>{r.title}</strong></p><p class="soft">{r.detail}</p></li>)}</ul>
+  <h3 class="sub">Skills</h3>
+  <ul class="cols">{skills.map((r) => <li><p><strong>{r.title}</strong></p><p class="soft">{r.detail}</p></li>)}</ul>
+</div></section>
+
+<section class="band brick" id="play"><div class="wrap teaser">
+  <div><h2>Can your bridge carry the truck?</h2><p>Draw a truss, send a truck across and see which bars pull, which push and which one gives way first.</p><a class="btn pop" href="./play/index.html">Play the bridge game</a></div>
+  <svg viewBox="0 0 640 250" role="img" aria-label="A truss bridge with a truck on it"><g fill="none" stroke-width="9" stroke-linecap="round"><path d="M50 190H590" stroke="#fff"/><path d="M140 80H500M50 190L140 80M500 80L590 190" stroke="#ffc53d"/><path d="M140 80V190M230 80V190M320 80V190M410 80V190M500 80V190M140 80L230 190M230 80L320 190M410 80L320 190M500 80L410 190" stroke="#ffe1d8"/></g><g fill="#5f1c0d"><path d="M0 200H50L74 250H0ZM640 200H590L566 250H640Z"/><rect x="286" y="136" width="66" height="38" rx="3"/><path d="M356 148h22l12 14v12h-34z"/><circle cx="304" cy="177" r="9"/><circle cx="374" cy="177" r="9"/></g></svg>
+</div></section>
+
+<section class="band concrete" id="comments"><div class="wrap">
+  <div class="head"><h2>Comments</h2><p>Worked with me, read the paper or have a question? Leave a note. I read each comment before it appears here.</p></div>
+  <ul class="said" id="said" aria-live="polite"></ul>
+  <form class="f" id="comment-form" data-rpc="add_comment">
+    <label>Name<input id="c-name" name="name" autocomplete="name" required minlength="2" maxlength="100"></label>
+    <label><span>Email <i>(never shown)</i></span><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+    <label class="full"><span>Your role or organisation <i>(optional, shown with your name)</i></span><input id="c-role" name="role" maxlength="120"></label>
+    <label class="full">Comment<textarea id="c-body" name="body" required minlength="3" maxlength="1500"></textarea></label>
+    <label class="trap" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="full row"><button class="btn" type="submit">Post comment</button><p class="soft">See the <a href="./privacy/index.html">privacy note</a>.</p></div>
+    <p class="status full" role="status"></p>
+  </form>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap touch">
+  <div><div class="head"><h2>Request something or say hello</h2><p>Ask for the paper, a document, a collaboration or help with a project.</p></div>
+  <form class="f" id="request-form" data-rpc="send_request">
+    <label>Full name<input id="r-name" name="name" autocomplete="name" required minlength="2" maxlength="100"></label>
+    <label>Email<input id="r-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+    <label><span>Organisation or university <i>(optional)</i></span><input id="r-org" name="organisation" autocomplete="organization" maxlength="150"></label>
+    <label><span>Phone or WhatsApp <i>(optional)</i></span><input id="r-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+    <label class="full">What is it about?<select id="r-topic" name="topic" required><option value="">Choose one</option><option>Paper or document</option><option>Research collaboration</option><option>Project or design work</option><option>Job opportunity</option><option>Something else</option></select></label>
+    <label class="full">Message<textarea id="r-message" name="message" required minlength="5" maxlength="4000"></textarea></label>
+    <label class="trap" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="check full"><input id="r-ok" type="checkbox" required><span>You may store these details to handle my request, as described in the <a href="./privacy/index.html">privacy note</a>.</span></label>
+    <button class="btn full" type="submit">Send request</button>
+    <p class="status full" role="status"></p>
+  </form></div>
+  <aside><img src="./images/outdoors.jpg" width="1000" height="1000" loading="lazy" alt="Rubyat smiling in a wooded park, stroking a white horse">
+    <ul class="links">{site.email && <li><a href={`mailto:${site.email}`}><b>Email</b><span>{site.email}</span></a></li>}<li><a href={`https://wa.me/${site.whatsapp}`}><b>WhatsApp</b><span>{site.whatsappLabel}</span></a></li><li><a href="./card/index.html"><b>Visiting card</b><span>Save my contact</span></a></li></ul>
+    <p class="soft mt">Based in {site.location}</p></aside>
+</div></section>
+</Base>

@@ -1,0 +1,10 @@
+<svg viewBox="0 0 640 420" role="img" aria-label="Schematic: pushover curves of a building before and after jacketing, with a jacketed column section" xmlns="http://www.w3.org/2000/svg">
+<path d="M70 48V350H440" fill="none" stroke="var(--d-ink)" stroke-width="2"/>
+<path d="M70 350C110 220 140 170 190 160S260 158 290 172L300 230" fill="none" stroke="var(--d-soft)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 350C95 180 130 92 200 80S340 74 400 86L412 128" fill="none" stroke="var(--d-main)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-size="25" fill="var(--d-ink)"><text x="214" y="58">After jacketing</text><text x="196" y="204">Existing</text><text x="70" y="386">Roof displacement</text><text x="70" y="32">Base shear</text></g>
+<g transform="translate(486 128)"><rect width="124" height="124" fill="var(--d-main)"/><rect x="26" y="26" width="72" height="72" fill="var(--d-fill)" stroke="var(--d-ink)" stroke-width="2"/>
+<rect x="11" y="11" width="102" height="102" fill="none" stroke="var(--d-pop)" stroke-width="3"/>
+<g fill="var(--d-pop)"><circle cx="16" cy="16" r="6"/><circle cx="62" cy="16" r="6"/><circle cx="108" cy="16" r="6"/><circle cx="16" cy="62" r="6"/><circle cx="108" cy="62" r="6"/><circle cx="16" cy="108" r="6"/><circle cx="62" cy="108" r="6"/><circle cx="108" cy="108" r="6"/></g>
+<g fill="var(--d-ink)"><circle cx="38" cy="38" r="4"/><circle cx="86" cy="38" r="4"/><circle cx="38" cy="86" r="4"/><circle cx="86" cy="86" r="4"/></g></g>
+<g font-size="25" fill="var(--d-ink)"><text x="486" y="286">Jacketed</text><text x="486" y="316">column</text></g></svg>

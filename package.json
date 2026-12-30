@@ -1,0 +1,1 @@
+{"name":"rubyat-portfolio","type":"module","private":true,"version":"1.0.0","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview","cv":"node scripts/build-cv.mjs"},"dependencies":{"astro":"^7.5.5"},"devDependencies":{"playwright-core":"^1.66.1"}}

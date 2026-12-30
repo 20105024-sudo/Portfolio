@@ -1,0 +1,58 @@
+---
+import { site, profiles, database } from '../site.config';
+import CvDialog from '../components/CvDialog.astro';
+interface Props { title: string; description: string; root?: string; path?: string; index?: boolean; scripts?: string[] }
+const { title, description, root = './', path = '/', index = true, scripts = [] } = Astro.props;
+const url = new URL(path, Astro.site).href;
+const home = root === './' ? '' : `${root}index.html`;
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: site.name, jobTitle: 'Civil Engineer', url: 'https://rubyat.me/', image: 'https://rubyat.me/images/portrait.jpg', alumniOf: 'University of Asia Pacific', sameAs: profiles.map((p) => p.url) };
+// Only this site's own files run here, and only the database can be contacted.
+const csp = ["default-src 'none'", "script-src 'self'", "style-src 'self'", "font-src 'self'", "img-src 'self' data:", `connect-src ${database.url || "'none'"}`, "form-action 'none'", "base-uri 'none'", "object-src 'none'", 'upgrade-insecure-requests'].join('; ');
+const nav = [['projects', 'Projects'], ['research', 'Research'], ['experience', 'Experience'], ['achievements', 'Achievements'], ['comments', 'Comments'], ['contact', 'Contact']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content={csp}>
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#a5341c">
+{index ? <link rel="canonical" href={url}> : <meta name="robots" content="noindex">}
+<link rel="icon" type="image/svg+xml" href={`${root}icon.svg`}>
+<meta property="og:type" content="website"><meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:image" content="https://rubyat.me/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<script is:inline src={`${root}boot.js`}></script>
+<link rel="stylesheet" href={`${root}site.css`}>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(person)}></script>
+</head>
+<body data-db-url={database.url} data-db-key={database.publishableKey} data-root={root}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top gut"><div class="wrap">
+  <a class="brand" href={home || '#main'}>{site.shortName}</a>
+  <button id="menu" class="btn line" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><ul>
+    {nav.map(([id, label]) => <li><a href={`${home}#${id}`}>{label}</a></li>)}
+    <li><a href={`${root}play/index.html`}>Bridge game</a></li>
+    <li><button class="btn pop" type="button" data-cv>Get my CV</button></li>
+  </ul></nav>
+</div></header>
+<main id="main"><slot /></main>
+<footer class="end gut"><div class="wrap">
+  <p>© {new Date().getFullYear()} {site.name}</p>
+  <ul>{profiles.map((p) => <li><a href={p.url}>{p.name}</a></li>)}<li><a href={`${root}card/index.html`}>Visiting card</a></li><li><a href={`${root}privacy/index.html`}>Privacy</a></li></ul>
+</div></footer>
+<CvDialog root={root} />
+<button id="chat-open" class="btn pop" type="button" aria-expanded="false" aria-controls="chat">Ask a question</button>
+<section id="chat" hidden aria-labelledby="chat-title">
+  <header><h2 id="chat-title">Ask about Rubyat</h2><button class="x" type="button" id="chat-close" aria-label="Close chat">×</button></header>
+  <ul id="chat-log" aria-live="polite"></ul>
+  <div id="chat-ideas"></div>
+  <form id="chat-form"><input id="chat-text" aria-label="Your question" placeholder="Type a question" autocomplete="off" maxlength="300"><button class="btn" type="submit">Ask</button></form>
+</section>
+<script is:inline src={`${root}site.js`}></script>
+<script is:inline src={`${root}chat.js`}></script>
+{scripts.map((s) => <script is:inline src={`${root}${s}`}></script>)}
+</body>
+</html>
