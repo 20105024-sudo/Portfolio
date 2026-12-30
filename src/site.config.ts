@@ -17,5 +17,8 @@ export const profiles = [
 ].filter((p) => p.url);
 
 // From Supabase: Project settings > API keys. The publishable key is meant to be public.
-// Never put the secret key here. While these are empty, forms say they are not connected.
-export const database = { url: '', publishableKey: '' };
+// Never put the secret key here.
+export const database = {
+  url: 'https://brifcnquwfhqvpuqiznu.supabase.co',
+  publishableKey: 'sb_publishable_k0ixIHjIEsqT-zqGSLwKlg_UIuIMVXh',
+};
