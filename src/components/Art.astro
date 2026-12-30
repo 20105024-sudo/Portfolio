@@ -1,6 +1,0 @@
----
-// Decorative line drawings from src/art. Hidden from screen readers.
-const { name } = Astro.props;
-const files = import.meta.glob('../art/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
----
-<div class:list={['art', name]} aria-hidden="true"><Fragment set:html={files[`../art/${name}.svg`]} /></div>

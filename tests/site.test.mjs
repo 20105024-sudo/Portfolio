@@ -42,17 +42,15 @@ await Promise.all(Object.entries(sizes).map(async ([n, [width, height]]) => {
   for (const i of [2, 3]) { await p.tap(`#levels button:nth-child(${i})`); await p.tap('#example'); await p.tap('#test'); await p.waitForFunction(() => /holds|broke/.test(document.querySelector('#tell').textContent)); ok(`example level ${i}`, (await tell()).includes('It holds')); }
   if (OUT) await p.screenshot({ path: `${OUT}/game.png` }); await p.close();
 }
-{ // interactions
+{ // hover, zoom, dot cursor
   const p = await b.newPage({ viewport: { width: 1366, height: 800 } }); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); await p.goto(BASE);
-  const lean = (s) => p.$eval(s, (n) => getComputedStyle(n).transform);
-  for (const s of ['.lead .draw', '.who .lens', '.event .lens', '#contact .lens']) { await p.$eval(s, (n) => n.scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(700); const q = await (await p.$(s)).boundingBox(), was = await lean(s); await p.mouse.move(q.x + q.width * .2, q.y + q.height * .3); await p.mouse.move(q.x + q.width * .8, q.y + q.height * .7, { steps: 4 }); await p.waitForTimeout(400); ok(`picture follows mouse ${s}`, (await lean(s)) !== was); }
-  await p.fill('#push', '75'); ok('pushover slider', (await p.textContent('#push-say')).includes('lost strength'), await p.textContent('#push-say'));
-  await p.click('[data-h="6"]'); await p.click('[data-g=spring]'); ok('paper quiz', (await p.textContent('#quiz-say')).startsWith('Right'));
-  await p.click('.tags button'); ok('interest explains', (await p.textContent('#interest')).length > 40); for (const h of await p.$$eval('.tags [data-to]', (n) => n.map((x) => new URL(x.dataset.to, location.href).href))) ok(`interest link ${h}`, (await p.request.get(h)).ok());
-  for (const c of await p.$$('#focus button')) { await c.click(); ok(`highlight ${await c.textContent()}`, (await p.$$('.what li.hit')).length > 0); }
+  const size = (s) => p.$eval(s, (n) => n.getBoundingClientRect().width);
+  for (const s of ['.who .frame', '.lead .draw', '.event .frame', '#contact .frame', '.tags li', '.papers li', '.wins li', '.cols li']) { await p.mouse.move(2, 400); await p.$eval(s, (n) => n.scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(500); const w = await size(s); await p.hover(s, { force: true }); await p.waitForTimeout(550); const g = await size(s) / w; ok(`grows a little ${s}`, g > 1.01 && g < 1.08, g.toFixed(3)); }
+  ok('glow follows mouse', await p.$eval('.glow', (n) => n.classList.contains('on') && !!n.style.transform)); ok('dot cursor', (await p.$eval('.btn', (n) => getComputedStyle(n).cursor)).includes('dot')); ok('typing cursor kept', (await p.$eval('#c-name', (n) => getComputedStyle(n).cursor)) !== (await p.$eval('html', (n) => getComputedStyle(n).cursor)));
+  for (const f of ['dot.png', 'dot@2x.png']) ok(f, (await p.request.get(`${BASE}/images/${f}`)).ok());
   await p.click('.event img'); ok('photo enlarges', await p.$eval('.zoom', (d) => d.open)); await p.keyboard.press('ArrowRight'); await p.keyboard.press('Escape'); ok('photo closes', !(await p.$eval('.zoom', (d) => d.open)));
-  await p.click('#starters button'); ok('comment starter', (await p.inputValue('#c-body')).startsWith('I read')); ok('interactions without errors', !errs.length, errs.join()); await p.close();
-  const c = await b.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true }), m = await c.newPage(); await m.goto(BASE); await m.$eval('.who .lens', (n) => n.scrollIntoView({ block: 'end', behavior: 'instant' })); await m.waitForTimeout(700); ok('picture leans on touch scroll', !!(await m.$eval('.who .lens', (n) => n.style.getPropertyValue('--rx')))); await c.close();
+  await p.click('.more summary'); ok('more training opens', await p.$eval('.more', (d) => d.open)); await p.click('#shake'); await p.waitForTimeout(3500); ok('buildings shake', !!(await p.$('.frames .col.hot'))); ok('no errors', !errs.length, errs.join()); await p.close();
+  const c = await b.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true }), m = await c.newPage(); await m.goto(BASE); await m.$eval('.who .frame', (n) => n.scrollIntoView({ block: 'center', behavior: 'instant' })); await m.waitForTimeout(400); ok('picture grows on touch scroll', !!(await m.$('.who .frame.near'))); ok('no glow on touch', !(await m.$('.glow'))); await c.close();
 }
 { // preview honesty
   const p = await b.newPage(); await p.goto(BASE); await p.fill('#c-name', 'Test'); await p.fill('#c-email', 't@example.com'); await p.fill('#c-body', 'Hello'); await p.click('#comment-form [type=submit]');
