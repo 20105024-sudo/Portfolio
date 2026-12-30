@@ -25,7 +25,7 @@
       lines.push(s); kids.push(s);
       if (own) { const h = line(b, { class: 'hit' }); h.addEventListener('click', () => { if (busy) return; keep(); bars = bars.filter((q) => q !== b); pick = null; change('Bar removed.'); }); kids.push(h); }
     });
-    truck = el('g', { visibility: 'hidden' }, el('rect', { x: -44, y: -50, width: 60, height: 34, rx: 3, fill: '#e8c468', stroke: '#152422', 'stroke-width': 3 }), el('path', { d: 'M18-40H36L46-26V-16H18Z', fill: '#fff', stroke: '#152422', 'stroke-width': 3 }), el('circle', { cx: -24, cy: -13, r: 9, fill: '#152422' }), el('circle', { cx: 28, cy: -13, r: 9, fill: '#152422' }));
+    truck = el('g', { visibility: 'hidden' }, el('rect', { x: -44, y: -50, width: 60, height: 34, rx: 3, fill: '#f0c750', stroke: '#152422', 'stroke-width': 3 }), el('path', { d: 'M18-40H36L46-26V-16H18Z', fill: '#fff', stroke: '#152422', 'stroke-width': 3 }), el('circle', { cx: -24, cy: -13, r: 9, fill: '#152422' }), el('circle', { cx: 28, cy: -13, r: 9, fill: '#152422' }));
     const joints = el('g');
     for (let y = 2; y >= -1; y--) for (let x = 0; x <= n; x++) {
       if (y === -1 && (x === 0 || x === n)) continue; // inside the bank

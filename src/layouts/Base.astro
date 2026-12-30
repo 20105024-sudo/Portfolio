@@ -1,5 +1,6 @@
 ---
 import { site, profiles, database } from '../site.config';
+import Art from '../components/Art.astro';
 import CvDialog from '../components/CvDialog.astro';
 interface Props { title: string; description: string; root?: string; path?: string; index?: boolean; scripts?: string[] }
 const { title, description, root = './', path = '/', index = true, scripts = [] } = Astro.props;
@@ -30,7 +31,7 @@ const nav = [['projects', 'Projects'], ['research', 'Research'], ['experience', 
 <body data-db-url={database.url} data-db-key={database.publishableKey} data-root={root}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top gut"><div class="wrap">
-  <a class="brand" href={home || '#main'}>{site.shortName}</a>
+  <a class="brand" href={home || '#main'}><img src={`${root}icon.svg`} width="48" height="48" alt="">{site.shortName}</a>
   <button id="menu" class="btn line" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main"><ul>
     {nav.map(([id, label]) => <li><a href={`${home}#${id}`}>{label}</a></li>)}
@@ -39,12 +40,13 @@ const nav = [['projects', 'Projects'], ['research', 'Research'], ['experience', 
   </ul></nav>
 </div></header>
 <main id="main"><slot /></main>
+<Art name="skyline" />
 <footer class="end gut"><div class="wrap">
   <p>© {new Date().getFullYear()} {site.name}</p>
   <ul>{profiles.map((p) => <li><a href={p.url}>{p.name}</a></li>)}<li><a href={`${root}card/index.html`}>Visiting card</a></li><li><a href={`${root}privacy/index.html`}>Privacy</a></li></ul>
 </div></footer>
 <CvDialog root={root} />
-<button id="chat-open" class="btn" type="button" aria-expanded="false" aria-controls="chat">Ask a question</button>
+<button id="chat-open" class="btn pop" type="button" aria-expanded="false" aria-controls="chat">Ask a question</button>
 <section id="chat" hidden aria-labelledby="chat-title">
   <header><h2 id="chat-title">Ask about Rubyat</h2><button class="x" type="button" id="chat-close" aria-label="Close chat">×</button></header>
   <ul id="chat-log" aria-live="polite"></ul>
@@ -54,6 +56,7 @@ const nav = [['projects', 'Projects'], ['research', 'Research'], ['experience', 
 <script is:inline src={`${root}site.js`}></script>
 <script is:inline src={`${root}chat.js`}></script>
 <script is:inline src={`${root}pointer.js`}></script>
+<script is:inline src={`${root}live.js`}></script>
 {scripts.map((s) => <script is:inline src={`${root}${s}`}></script>)}
 </body>
 </html>

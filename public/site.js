@@ -139,6 +139,12 @@
     raf = moving ? requestAnimationFrame(swing) : 0;
   };
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Tapping one building pushes only that one.
+  if (!calm) svg.addEventListener('click', (e) => {
+    const g = e.target.closest('g[data-n]'); if (!g || shaking) return;
+    const m = first[frames.findIndex((f) => f.n === +g.dataset.n)]; m.v = 0.8 * top * m.w;
+    if (!raf) { prev = performance.now(); raf = requestAnimationFrame(swing); }
+  });
   if (!calm) svg.addEventListener('pointermove', (e) => {
     if (shaking || (e.pointerType && e.pointerType !== 'mouse') || !e.movementX) return;
     const push = Math.max(-1, Math.min(1, e.movementX / 25)) * top * 0.35;
