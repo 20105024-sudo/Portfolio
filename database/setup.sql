@@ -1,5 +1,5 @@
 -- Run once in Supabase: SQL Editor > New query > paste > Run. Safe to run again.
--- Visitors can only call the four functions at the end. They can never read, change or delete a table.
+-- Visitors can only call the public functions. They can never read, change or delete a table. Writing is for the owner account only.
 
 create extension if not exists pgcrypto with schema extensions;
 create schema if not exists private;
