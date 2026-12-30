@@ -78,6 +78,9 @@ footer.end{background:var(--brick-deep);color:#fff;padding-top:2.2rem;padding-bo
 .page h1{font-size:clamp(2.1rem,1.4rem + 2.4vw,3.5rem);max-width:22ch}.page .intro{font-size:1.2rem;line-height:1.5;margin-top:1rem}
 .facts{display:grid;gap:1.1rem}.facts dt{color:var(--soft)}.facts dd{font-weight:600;line-height:1.4}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.5rem;margin-top:2.5rem}.shots figcaption{margin-top:.5rem;color:var(--soft)}
 
+.event{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr) minmax(0,.8fr);gap:1rem;margin-top:2rem}.event img{width:100%;aspect-ratio:4/5;object-fit:cover}.event figure:nth-child(2) img{aspect-ratio:2/1}.event figcaption{margin-top:.55rem;font-size:.97rem;line-height:1.4}.event>p{grid-column:1/-1}
+@media(max-width:760px){.event{grid-template-columns:repeat(2,minmax(0,1fr))}.event figure:nth-child(2){grid-column:1/-1;grid-row:2}}
+
 /* Bridge game */
 .teaser{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}.teaser>div{display:grid;gap:1rem;justify-items:start}@media(max-width:760px){.teaser{grid-template-columns:minmax(0,1fr)}}
 .game{padding-top:clamp(1.5rem,3vw,3rem)}.game h1{margin-bottom:.6rem}.levels{margin:1.2rem 0}.levels .btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
