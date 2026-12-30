@@ -17,15 +17,15 @@
     lines = [];
     const kids = [
       el('path', { d: `M0 400C160 388 300 408 480 398S800 392 960 402V470H0Z`, fill: '#5e97a8' }), el('path', { d: 'M0 430C200 420 330 438 520 428S820 424 960 432', stroke: '#a9cbd4', 'stroke-width': 4, fill: 'none' }),
-      el('path', { d: `M-3000 311H${l + 4}L${l + 14} 360L${l - 18} 470H-3000V311Z`, fill: '#a5341c' }), el('path', { d: `M3960 311H${r - 4}L${r - 14} 360L${r + 18} 470H3960Z`, fill: '#8a2a15' }),
-      el('path', { d: `M-3000 305H${l}M${r} 305H3960`, stroke: '#1e1916', 'stroke-width': 13 }),
+      el('path', { d: `M-3000 311H${l + 4}L${l + 14} 360L${l - 18} 470H-3000V311Z`, fill: '#1f4d3a' }), el('path', { d: `M3960 311H${r - 4}L${r - 14} 360L${r + 18} 470H3960Z`, fill: '#143527' }),
+      el('path', { d: `M-3000 305H${l}M${r} 305H3960`, stroke: '#17231d', 'stroke-width': 13 }),
     ];
     T.deck(n).concat(bars).forEach((b, i) => {
-      const own = i >= n, s = line(b, { class: own ? 'm' : '', stroke: own ? '#5e554e' : '#1e1916', 'stroke-width': own ? 9 : 13 });
+      const own = i >= n, s = line(b, { class: own ? 'm' : '', stroke: own ? '#5e554e' : '#17231d', 'stroke-width': own ? 9 : 13 });
       lines.push(s); kids.push(s);
       if (own) { const h = line(b, { class: 'hit' }); h.addEventListener('click', () => { if (busy) return; keep(); bars = bars.filter((q) => q !== b); pick = null; change('Bar removed.'); }); kids.push(h); }
     });
-    truck = el('g', { visibility: 'hidden' }, el('rect', { x: -44, y: -50, width: 60, height: 34, rx: 3, fill: '#ffc53d', stroke: '#1e1916', 'stroke-width': 3 }), el('path', { d: 'M18-40H36L46-26V-16H18Z', fill: '#fff', stroke: '#1e1916', 'stroke-width': 3 }), el('circle', { cx: -24, cy: -13, r: 9, fill: '#1e1916' }), el('circle', { cx: 28, cy: -13, r: 9, fill: '#1e1916' }));
+    truck = el('g', { visibility: 'hidden' }, el('rect', { x: -44, y: -50, width: 60, height: 34, rx: 3, fill: '#e8c468', stroke: '#17231d', 'stroke-width': 3 }), el('path', { d: 'M18-40H36L46-26V-16H18Z', fill: '#fff', stroke: '#17231d', 'stroke-width': 3 }), el('circle', { cx: -24, cy: -13, r: 9, fill: '#17231d' }), el('circle', { cx: 28, cy: -13, r: 9, fill: '#17231d' }));
     const joints = el('g');
     for (let y = 2; y >= -1; y--) for (let x = 0; x <= n; x++) {
       if (y === -1 && (x === 0 || x === n)) continue; // inside the bank

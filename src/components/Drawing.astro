@@ -3,4 +3,4 @@ const { p, root } = Astro.props;
 const files = import.meta.glob('../drawings/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const svg = p.drawing ? files[`../drawings/${p.drawing}.svg`] : '';
 ---
-<div class="draw">{p.cover ? <img src={`${root}images/projects/${p.cover}`} alt={p.coverAlt} loading="lazy"> : <Fragment set:html={svg} />}</div>
+<div class:list={["draw", p.cover && "pic"]}>{p.cover ? <img src={`${root}images/projects/${p.cover}`} alt={p.coverAlt} loading="lazy"> : <Fragment set:html={svg} />}</div>

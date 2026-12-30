@@ -10,25 +10,27 @@ const interests = ['Seismic performance assessment', 'Retrofitting of RC buildin
 ---
 <Base title={`${site.name} | Civil engineer`} description="Civil engineer from Dhaka working on the seismic performance and retrofitting of reinforced concrete buildings. Projects, research, experience and contact.">
 <section class="hero" aria-label="Introduction">
-  <div class="gut"><div class="wrap">
+  <div class="open"><div class="gut"><div class="wrap">
     <div class="say">
       <h1>{site.name}</h1>
       <p>Civil engineer. I study how reinforced concrete buildings behave in earthquakes, and how the ones already standing can be made stronger.</p>
       <div class="row"><button class="btn pop" type="button" data-cv>Get my CV</button><a class="btn line" href="#projects">See projects</a></div>
       <div class="profiles">{profiles.map((p) => <a href={p.url}>{p.name}</a>)}{site.email && <a href={`mailto:${site.email}`}>Email</a>}</div>
     </div>
-    <div class="lab"><Frames /></div>
   </div></div>
+  <figure class="me"><img src="./images/podium.jpg" width="1500" height="1404" fetchpriority="high" alt={`${site.name} speaking at a podium with two microphones`}><figcaption>Introducing the ACI UAP Student Chapter at IUT, Gazipur, September 2023</figcaption></figure></div>
   <div class="ground gut"><div class="wrap">
-    <div><button class="btn line" type="button" id="shake">Shake the ground</button>
-      <p class="note">A simplified shear-frame model with a made-up ground motion and exaggerated movement. Storeys turn yellow where they bend most.</p></div>
-    <div class="side"><div class="names"><span><b>3 storeys</b>0.3 s period</span><span><b>6 storeys</b>0.6 s period</span><span><b>10 storeys</b>1.0 s period</span></div>
+    <div><h2>Why tall buildings sway differently</h2>
+      <p>The same ground motion moves each building in its own way, because taller frames take longer to swing back and forth.</p>
+      <button class="btn pop" type="button" id="shake">Shake the ground</button>
+      <p class="note">A simplified shear-frame model with a made-up ground motion and exaggerated movement. Storeys turn gold where they bend most.</p></div>
+    <div class="side"><div class="lab"><Frames /></div><div class="names"><span><b>3 storeys</b>0.3 s period</span><span><b>6 storeys</b>0.6 s period</span><span><b>10 storeys</b>1.0 s period</span></div>
       <svg class="trace" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path></path><path></path></svg></div>
   </div></div>
 </section>
 
 <section class="band" id="about"><div class="wrap about">
-  <img src="./images/portrait.jpg" width="624" height="624" alt={`Portrait of ${site.name}`}>
+  <img src="./images/portrait.jpg" width="900" height="900" alt={`Portrait of ${site.name}`}>
   <div class="txt">
     <h2>From Dhaka's building sites to structural dynamics</h2>
     <p>I chose civil engineering because I wanted to understand how reinforced concrete buildings behave in earthquakes, and how existing buildings in crowded cities like Dhaka can be strengthened.</p>
@@ -41,7 +43,14 @@ const interests = ['Seismic performance assessment', 'Retrofitting of RC buildin
 
 <section class="band concrete" id="projects"><div class="wrap">
   <div class="head"><h2>Projects</h2></div>
-  <div class="work">{projects.map((p, i) => <article class={i === 0 ? 'lead' : ''}>
+  <div class="work">{projects.filter((p) => p.data.group === 'main').map((p, i) => <article class={i === 0 ? 'lead' : ''}>
+    <Drawing p={p.data} root="./" />
+    <h3><a href={`./projects/${p.id}/index.html`}>{p.data.title}</a></h3>
+    <p class="when soft">{p.data.context}. {p.data.date}</p>
+    <p class="sum">{p.data.summary}</p>
+  </article>)}</div>
+  <h3 class="sub">Building models in Revit</h3>
+  <div class="work two">{projects.filter((p) => p.data.group === 'model').map((p) => <article>
     <Drawing p={p.data} root="./" />
     <h3><a href={`./projects/${p.id}/index.html`}>{p.data.title}</a></h3>
     <p class="when soft">{p.data.context}. {p.data.date}</p>
@@ -83,7 +92,6 @@ const interests = ['Seismic performance assessment', 'Retrofitting of RC buildin
   <div class="event">
     <figure><img src="./images/aci-nanni.jpg" width="760" height="950" loading="lazy" alt="Rubyat standing beside Antonio Nanni, both smiling"><figcaption>With Prof. Dr. Antonio Nanni, then President of the American Concrete Institute, at dinner at the Radisson Blu</figcaption></figure>
     <figure><img src="./images/aci-group.jpg" width="1280" height="640" loading="lazy" alt="Students and guests lined up on stage in front of the Interaction Session banner"><figcaption>Interaction session with ACI student chapters in Bangladesh, Islamic University of Technology (IUT), Gazipur, 22 September 2023</figcaption></figure>
-    <figure><img src="./images/aci-podium.jpg" width="760" height="950" loading="lazy" alt="Rubyat speaking into microphones at a podium"><figcaption>Introducing the ACI UAP Student Chapter at the session</figcaption></figure>
   </div>
   <h3 class="sub">Training and certificates</h3>
   <ul class="cols">{training.map((r) => <li><p><strong>{r.title}</strong></p><p class="soft">{r.detail}</p></li>)}</ul>
@@ -93,7 +101,7 @@ const interests = ['Seismic performance assessment', 'Retrofitting of RC buildin
 
 <section class="band brick" id="play"><div class="wrap teaser">
   <div><h2>Can your bridge carry the truck?</h2><p>Draw a truss, send a truck across and see which bars pull, which push and which one gives way first.</p><a class="btn pop" href="./play/index.html">Play the bridge game</a></div>
-  <svg viewBox="0 0 640 250" role="img" aria-label="A truss bridge with a truck on it"><g fill="none" stroke-width="9" stroke-linecap="round"><path d="M50 190H590" stroke="#fff"/><path d="M140 80H500M50 190L140 80M500 80L590 190" stroke="#ffc53d"/><path d="M140 80V190M230 80V190M320 80V190M410 80V190M500 80V190M140 80L230 190M230 80L320 190M410 80L320 190M500 80L410 190" stroke="#ffe1d8"/></g><g fill="#5f1c0d"><path d="M0 200H50L74 250H0ZM640 200H590L566 250H640Z"/><rect x="286" y="136" width="66" height="38" rx="3"/><path d="M356 148h22l12 14v12h-34z"/><circle cx="304" cy="177" r="9"/><circle cx="374" cy="177" r="9"/></g></svg>
+  <svg viewBox="0 0 640 250" role="img" aria-label="A truss bridge with a truck on it"><g fill="none" stroke-width="9" stroke-linecap="round"><path d="M50 190H590" stroke="#fff"/><path d="M140 80H500M50 190L140 80M500 80L590 190" stroke="#e8c468"/><path d="M140 80V190M230 80V190M320 80V190M410 80V190M500 80V190M140 80L230 190M230 80L320 190M410 80L320 190M500 80L410 190" stroke="#b9d1c4"/></g><g fill="#0c241a"><path d="M0 200H50L74 250H0ZM640 200H590L566 250H640Z"/><rect x="286" y="136" width="66" height="38" rx="3"/><path d="M356 148h22l12 14v12h-34z"/><circle cx="304" cy="177" r="9"/><circle cx="374" cy="177" r="9"/></g></svg>
 </div></section>
 
 <section class="band concrete" id="comments"><div class="wrap">

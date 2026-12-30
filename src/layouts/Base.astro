@@ -19,7 +19,7 @@ const nav = [['projects', 'Projects'], ['research', 'Research'], ['experience', 
 <meta name="description" content={description}>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#a5341c">
+<meta name="theme-color" content="#1f4d3a">
 {index ? <link rel="canonical" href={url}> : <meta name="robots" content="noindex">}
 <link rel="icon" type="image/svg+xml" href={`${root}icon.svg`}>
 <meta property="og:type" content="website"><meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:image" content="https://rubyat.me/images/share.png"><meta name="twitter:card" content="summary_large_image">
@@ -53,6 +53,7 @@ const nav = [['projects', 'Projects'], ['research', 'Research'], ['experience', 
 </section>
 <script is:inline src={`${root}site.js`}></script>
 <script is:inline src={`${root}chat.js`}></script>
+<script is:inline src={`${root}pointer.js`}></script>
 {scripts.map((s) => <script is:inline src={`${root}${s}`}></script>)}
 </body>
 </html>

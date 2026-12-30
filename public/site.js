@@ -100,33 +100,50 @@
     f.hist.forEach((h) => { for (let i = 1; i <= f.n; i++) { top = Math.max(top, Math.abs(h[i])); drift = Math.max(drift, Math.abs(h[i] - h[i - 1])); } });
   });
   const S = 46 / top;
-  const draw = (q) => {
-    const g = ug(q / FPS) * S;
-    frames.forEach((f) => {
-      const h = f.hist[q], X = (i) => f.x + g + h[i] * S;
+  const pose = (f, g, h, hot) => {
+      const X = (i) => f.x + g + h[i] * S;
       f.base.setAttribute('x', f.x - 16 + g);
       f.slabs.forEach((r, i) => r.setAttribute('x', X(i + 1) - 9));
       f.cols.forEach((p, j) => {
         const i = Math.floor(j / 3), o = (j % 3) * W / 2, y = BASE - i * H, a = (X(i) + o).toFixed(1), b = (X(i + 1) + o).toFixed(1);
         p.setAttribute('d', `M${a} ${y}C${a} ${y - H / 2} ${b} ${y - H / 2} ${b} ${y - H}`);
-        p.classList.toggle('hot', Math.abs(h[i + 1] - h[i]) > drift * 0.6);
+        p.classList.toggle('hot', hot && Math.abs(h[i + 1] - h[i]) > drift * 0.6);
       });
-    });
   };
+  const draw = (q) => frames.forEach((f) => pose(f, ug(q / FPS) * S, f.hist[q], true));
   const [ghost, live] = $$('.trace path'), gmax = Math.max(...Array.from({ length: total }, (_, i) => Math.abs(ug(i / FPS))));
   const pts = Array.from({ length: total }, (_, i) => `${(i / total * 600).toFixed(1)} ${(30 - ug(i / FPS) / gmax * 27).toFixed(1)}`);
   ghost.setAttribute('d', `M${pts.join('L')}`);
-  let raf = 0;
+  let raf = 0, shaking = false;
   const shake = () => {
-    cancelAnimationFrame(raf);
+    cancelAnimationFrame(raf); shaking = true;
     const t0 = performance.now();
     const tick = (now) => {
       const q = Math.min(total - 1, Math.max(0, Math.floor((now - t0) / 1000 * FPS)));
       draw(q); live.setAttribute('d', `M${pts.slice(0, q + 1).join('L')}`);
-      if (q < total - 1) raf = requestAnimationFrame(tick); else { draw(0); live.setAttribute('d', ''); }
+      if (q < total - 1) raf = requestAnimationFrame(tick); else { raf = 0; shaking = false; draw(0); live.setAttribute('d', ''); }
     };
     raf = requestAnimationFrame(tick);
   };
   $('#shake').addEventListener('click', shake);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(shake, 700);
+  // Sweeping a mouse past the frames pushes them; each then swings at its own first-mode period.
+  const first = frames.map((f) => ({ w: 2 * Math.PI / (0.1 * f.n), q: 0, v: 0, shape: Float32Array.from({ length: f.n + 1 }, (_, i) => Math.sin(Math.PI * i / (2 * f.n + 1)) / Math.sin(Math.PI * f.n / (2 * f.n + 1))) }));
+  let prev = 0;
+  const swing = (now) => {
+    let dt = Math.min(0.05, (now - prev) / 1000), moving = false; prev = now;
+    first.forEach((m, j) => {
+      for (let i = 0; i < 20; i++) { m.v -= (m.w * m.w * m.q + 0.1 * m.w * m.v) * dt / 20; m.q += m.v * dt / 20; }
+      if (Math.abs(m.q) + Math.abs(m.v / m.w) > top * 0.01) moving = true; else m.q = m.v = 0;
+      pose(frames[j], 0, m.shape.map((s) => s * m.q), false);
+    });
+    raf = moving ? requestAnimationFrame(swing) : 0;
+  };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm) svg.addEventListener('pointermove', (e) => {
+    if (shaking || (e.pointerType && e.pointerType !== 'mouse') || !e.movementX) return;
+    const push = Math.max(-1, Math.min(1, e.movementX / 25)) * top * 0.35;
+    first.forEach((m) => { m.v = Math.max(-0.7 * top * m.w, Math.min(0.7 * top * m.w, m.v + push * m.w)); });
+    if (!raf) { prev = performance.now(); raf = requestAnimationFrame(swing); }
+  });
+  if (!calm) setTimeout(shake, 700);
 })();

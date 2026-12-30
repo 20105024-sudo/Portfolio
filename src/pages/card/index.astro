@@ -5,7 +5,7 @@ const root = '../';
 ---
 <Base title={`${site.name} | Visiting card`} description="Civil engineer. Admitted to the M.Sc. in Civil Engineering at TU Darmstadt." root={root} path="/card/">
 <section class="band concrete page"><div class="vcard">
-  <img class="me" src="../images/portrait.jpg" width="624" height="624" alt={`Portrait of ${site.name}`}>
+  <img class="me" src="../images/portrait.jpg" width="900" height="900" alt={`Portrait of ${site.name}`}>
   <h1>{site.name}</h1><p><strong>Civil engineer</strong></p><p class="soft">Admitted to M.Sc. Civil Engineering, TU Darmstadt</p>
   <div class="row"><a class="btn" href="contact.vcf">Save contact</a><button class="btn line" type="button" id="share">Share card</button></div>
   <ul class="links">{profiles.map((p) => <li><a href={p.url}><b>{p.name}</b><span>{p.label}</span></a></li>)}{site.email && <li><a href={`mailto:${site.email}`}><b>Email</b><span>{site.email}</span></a></li>}<li><a href={`https://wa.me/${site.whatsapp}`}><b>WhatsApp</b><span>{site.whatsappLabel}</span></a></li></ul>
