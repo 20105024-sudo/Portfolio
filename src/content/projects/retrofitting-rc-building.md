@@ -28,7 +28,7 @@ Many existing reinforced concrete buildings in Bangladesh need a reliable check 
 | Target displacement, BSE-1E | not reached (X), no solution (Y) | 5.95 in (X), 5.44 in (Y) |
 | Hinges past Life Safety at BSE-2E | target not reached | 0 of 508 |
 
-The peak values are read from the pushover curves in the thesis. "Not reached" means the building lost its strength before the roof could move as far as the design earthquake would push it. "No solution" means the analysis did not converge.
+The peak values are read from the pushover curves in the thesis. "Not reached" means the building lost much of its strength before the roof could move as far as the design earthquake would push it. "No solution" means the analysis did not converge.
 
 ## My part
 

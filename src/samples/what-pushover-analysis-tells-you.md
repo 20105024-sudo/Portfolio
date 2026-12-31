@@ -43,7 +43,7 @@ Our thesis studied a five-storey flat-slab building in Narayanganj. The lower pa
 We modelled it in ETABS and pushed it in both directions.
 
 - The building was weaker along Y than along X.
-- Along X, the building had lost most of its strength before the roof could move as far as the target displacement. Along Y, the solution did not converge, so there was no target to check.
+- Along X, the building had lost much of its strength before the roof could move as far as the target displacement. Along Y, the solution did not converge, so there was no target to check.
 
 So the pushover did more than say the building was weak. It said which way it was weak.
 
