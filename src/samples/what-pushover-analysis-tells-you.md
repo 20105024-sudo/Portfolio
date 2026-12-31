@@ -42,8 +42,8 @@ Our thesis studied a five-storey flat-slab building in Narayanganj. The lower pa
 
 We modelled it in ETABS and pushed it in both directions.
 
-- Along Y, the building resisted only about half as much sideways force as along X.
-- The target displacement could not be reached along X, and the solution did not converge along Y.
+- The building was weaker along Y than along X.
+- Along X, the building had lost most of its strength before the roof could move as far as the target displacement. Along Y, the solution did not converge, so there was no target to check.
 
 So the pushover did more than say the building was weak. It said which way it was weak.
 
@@ -52,6 +52,8 @@ So the pushover did more than say the building was weak. It said which way it wa
 We wrapped selected columns in new reinforced concrete, a method called jacketing. They grew to 18 by 18 inches, with 4,000 psi concrete and 60,000 psi steel. Not every column needed it: the thesis lists 11 below ground, 9 on the ground floor and 2 on the first floor.
 
 Then we pushed the model again. This time it reached the target displacement in both directions:
+
+BSE-1E is the smaller of the two earthquake levels we checked. BSE-2E is the larger.
 
 | Target displacement at BSE-1E | Before | After |
 | --- | --- | --- |

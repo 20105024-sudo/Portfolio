@@ -25,10 +25,10 @@ Many existing reinforced concrete buildings in Bangladesh need a reliable check 
 | --- | --- | --- |
 | Peak base shear along X | about 86 kip | about 108 kip |
 | Peak base shear along Y | about 46 kip | about 82 kip |
-| Target displacement, BSE-1E | not reached | 5.95 in (X), 5.44 in (Y) |
+| Target displacement, BSE-1E | not reached (X), no solution (Y) | 5.95 in (X), 5.44 in (Y) |
 | Hinges past Life Safety at BSE-2E | target not reached | 0 of 508 |
 
-The peak values are read from the pushover curves in the thesis.
+The peak values are read from the pushover curves in the thesis. "Not reached" means the building lost its strength before the roof could move as far as the design earthquake would push it. "No solution" means the analysis did not converge.
 
 ## My part
 
