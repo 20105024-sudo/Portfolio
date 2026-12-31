@@ -51,16 +51,7 @@ So the pushover did more than say the building was weak. It said which way it wa
 
 We wrapped selected columns in new reinforced concrete, a method called jacketing. They grew to 18 by 18 inches, with 4,000 psi concrete and 60,000 psi steel. Not every column needed it: the thesis lists 11 below ground, 9 on the ground floor and 2 on the first floor.
 
-Then we pushed the model again. This time it reached the target displacement in both directions:
-
-BSE-1E is the smaller of the two earthquake levels we checked. BSE-2E is the larger.
-
-| Target displacement at BSE-1E | Before | After |
-| --- | --- | --- |
-| Along X | not reached | 5.95 in (151 mm) |
-| Along Y | no solution | 5.44 in (138 mm) |
-
-The strengthened building also resisted more sideways force in both directions. At the target for the larger earthquake level, BSE-2E, none of the 508 hinges had passed the Life Safety limit.
+Then we pushed the model again. This time it resisted more sideways force and reached the target displacement in both directions, and every hinge stayed within the Life Safety limit.
 
 ## What a pushover does not tell you
 
