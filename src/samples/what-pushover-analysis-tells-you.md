@@ -1,69 +1,134 @@
 ---
-title: What pushover analysis tells you about an existing building
-summary: A plain explanation of the method, and what it showed when we pushed a five-storey building in Narayanganj before and after strengthening its columns.
+title: Pushover analysis explained: how engineers find a building's real earthquake strength
+summary: What pushover analysis is, when to use it, how it is done step by step, how to read the results, and where it can mislead you.
 date: 2026-12-31
-tags: [civil-engineering, research, technical-writing]
+tags: [civil-engineering, technical-writing]
 ---
-Many concrete buildings in and around Dhaka were built before anyone checked them for a strong earthquake. The question their owners ask is simple: is this building safe, and if not, what should be strengthened? Pushover analysis is one of the most practical ways to answer it.
+Take a building and push it sideways, a little harder each time, until it starts to break. Watch which part gives way first, how far the top moves, and how much force it takes. That is pushover analysis. It all happens in a computer model, and it is one of the clearest ways to see how a building would behave in a strong earthquake.
 
-This post brings together two sources: the slides of a recent seminar by Dr. Raquib Ahsan, Professor of Civil Engineering at BUET, and the B.Sc. thesis I wrote with Md. Zisan Ibn Azad and Sagar Datta at the University of Asia Pacific.
+This lesson is based on a seminar by Dr. Raquib Ahsan, Professor of Civil Engineering at BUET. The explanations and drawings here are my own, so any mistake is mine too.
 
-## Push it, on a computer, until it gives
+## Why normal design does not show everything
 
-The idea is close to its name. You build a computer model of the building with its real beams, columns and reinforcement. You load it with its own weight and part of the live load. Then you push it sideways, a little more each time, and watch what happens.
+In everyday seismic design, the elastic earthquake force is divided by a factor called R. We do this because a well-detailed building can bend and yield without collapsing. The method works, but it hides two things: the real strength of the building, and where the damage will happen.
 
-Two numbers are recorded at every step: how far the roof has moved, and how much sideways force the base is resisting. Plotted together they make the capacity curve. It starts as a straight line while the building is elastic, bends when the first members yield, and falls when the building loses strength.
+Pushover analysis shows both. The seminar puts the difference simply: elastic design is a force check, and pushover is a deformation check. It can tell you:
 
-Ordinary design hides most of this. As the seminar puts it, elastic design is a force check and pushover is a deformation check. The elastic earthquake force is divided by a factor, R, so the real strength and the damage are never seen. A pushover shows them: the actual lateral strength, which member yields first, and whether damage gathers in one weak storey.
+- how much sideways force the building can really resist
+- which member yields first, and what follows
+- whether damage gathers in one weak storey
+- how far the building can move before it loses strength
 
-## Reading the damage
+## The basic idea
 
-Damage is modelled at plastic hinges, usually placed near the ends of beams and columns. Each hinge has its own curve: how much moment it can carry as it rotates.
+![The building is pushed sideways in small steps. Each step gives one point on the capacity curve.](images/blog/pushover-steps.svg)
+
+Gravity load goes on first and stays constant. Then a sideways load grows in small steps. At each step we record two numbers: the **roof displacement** and the **base shear**, which is the total sideways force at the base. Plotted together, they make the **capacity curve**.
+
+The curve reads like a story:
+
+1. **Straight line:** the building is elastic. Take the push away and it returns.
+2. **Bend:** the first members are yielding, so the building becomes softer.
+3. **Peak:** this is the most sideways force it can resist.
+4. **Drop:** members are losing strength.
+
+## When is it used?
+
+Pushover is a nonlinear static method. It sits between simple linear analysis and nonlinear time history analysis, which shakes the model with real or simulated ground motions and takes much more work.
+
+It is most useful for:
+
+- checking an existing building, especially one designed before modern codes
+- comparing a building before and after strengthening
+- checking a new design for a weak storey or an unwanted failure
+
+BNBC 2020 includes it as nonlinear static analysis. ASCE 41, the American standard for evaluating and retrofitting existing buildings, calls it the nonlinear static procedure.
+
+## How it is done, step by step
+
+1. **Model the real building.** Use the actual sizes, concrete strength, main bars and ties. For an old building, this means drawings, site checks and tests.
+2. **Reduce the stiffness for cracking.** Cracked concrete is softer than uncracked concrete.
+3. **Assign plastic hinges.** These are the places near the ends of beams and columns where yielding is expected.
+4. **Apply gravity load.** A common choice is the full dead load plus a quarter of the live load.
+5. **Push the building.** The sideways load usually follows the shape of the building's main vibration mode. Push in both plan directions, and both ways along each.
+6. **Draw the capacity curve.**
+7. **Find the target displacement,** which is explained below.
+8. **Check the building at that point:** hinge rotation, shear and storey drift.
+
+Software such as ETABS can do the pushing. The engineer still has to choose the right hinges, loads and limits, and check that the answer makes sense.
+
+## What is a plastic hinge?
+
+When a reinforced concrete beam bends too far, its steel yields and that short length keeps rotating, a little like a stiff door hinge. In the model, all of this rotation is gathered at one point.
 
 ![A simplified hinge curve. IO is Immediate Occupancy, LS is Life Safety and CP is Collapse Prevention.](images/blog/hinge-levels.svg)
 
-Three limits on that curve turn a rotation into a decision:
+From A to B the member is elastic. From B to C it yields and keeps rotating. After C it loses strength. Three limits along the way turn a rotation into a meaning:
 
-- **Immediate Occupancy (IO):** little damage, and the building can still be used.
-- **Life Safety (LS):** clear damage, but with a margin left against collapse.
-- **Collapse Prevention (CP):** heavy damage, while the building still carries its own weight.
+- **Immediate Occupancy (IO):** small damage. People can keep using the building.
+- **Life Safety (LS):** clear damage, but still a margin against collapse.
+- **Collapse Prevention (CP):** heavy damage. The building still carries its gravity load.
 
-Detailing moves these limits a lot. In one worked example from the seminar, widening a beam's hoops from 125 mm to 200 mm cuts its Collapse Prevention limit from 0.050 to 0.030 radians, with the same main bars. For old buildings, where ties are often widely spaced, that is a warning.
+**Small details change these limits.** In one example from the seminar, only the spacing of a beam's hoops changes, from 125 mm to 200 mm. The main bars stay the same. The Life Safety limit falls from 0.025 to 0.020 radians, and the Collapse Prevention limit from 0.050 to 0.030. Closely spaced hoops give a member room to bend without breaking.
 
-## How far should you push?
+## Where the hinges form matters
 
-Pushing until failure tells you the capacity. You also need the demand: how far the design earthquake would move the roof. This is the target displacement. In the coefficient method of ASCE 41, it comes from the response spectrum, adjusted by a few factors.
+![Two ways to yield. Spreading hinges through the beams is safer than gathering them in the columns of one storey.](images/blog/hinge-patterns.svg)
 
-The check happens at that point on the curve. A mistake the seminar warns about is reading the hinge colours at the last step of the analysis instead of at the target.
+We want beams to yield before columns. Then the damage spreads over many members and the columns keep holding the building up. If hinges form at the top and bottom of every column in one storey, that storey can fold while the rest stays almost straight. This is called a **soft storey** or weak storey failure. A pushover makes the pattern easy to see.
 
-## What happened when we pushed a real building
+## How far should we push?
 
-Our thesis studied a five-storey flat-slab building in Narayanganj. The lower part dates from 2000 and the upper floors from 2010. The concrete strength was 1,700 psi (about 12 MPa) in the lower part and 2,200 psi (about 15 MPa) above. Most columns were only 10 by 10 inches.
+The capacity curve shows what the building can do. We also need to know what the earthquake will ask of it. The answer is the **target displacement**: the largest roof movement we expect in the chosen earthquake.
 
-We modelled it in ETABS and pushed it in both directions.
+![Check the damage at the target displacement, not at the end of the curve.](images/blog/target-displacement.svg)
 
-- The building was weaker along Y than along X.
-- Along X, the building had lost much of its strength before the roof could move as far as the target displacement. Along Y, the solution did not converge, so there was no target to check.
+There are two well-known ways to find it:
 
-So the pushover did more than say the building was weak. It said which way it was weak.
+- **Displacement coefficient method** (used in ASCE 41). Simplify the curve into straight lines to get an effective stiffness and period. Read the elastic displacement for that period from the response spectrum. Then multiply it by factors for the roof position, the effect of yielding, and the loss of strength and stiffness under repeated loading.
+- **Capacity spectrum method** (from ATC-40, improved in FEMA 440). Draw the building's capacity and the earthquake's demand on the same graph. The point where they meet, at a matching level of damping, is the **performance point**.
 
-## The retrofit
+**A quick example from the seminar.** The effective period is 1.0 second and the spectrum gives an acceleration of 0.40g. The elastic displacement is then about 99 mm. With factors of 1.25, 1.02 and 1.00, the target is 1.25 × 1.02 × 1.00 × 99.4, or about 127 mm at the roof.
 
-We wrapped selected columns in new reinforced concrete, a method called jacketing. They grew to 18 by 18 inches, with 4,000 psi concrete and 60,000 psi steel. Not every column needed it: the thesis lists 11 below ground, 9 on the ground floor and 2 on the first floor.
+## Reading the result
 
-Then we pushed the model again. This time it resisted more sideways force and reached the target displacement in both directions, and every hinge stayed within the Life Safety limit.
+Go to the target displacement on the curve and look at the building at that step.
 
-## What a pushover does not tell you
+| What you see | What it means |
+| --- | --- |
+| Target is on the straight part | The building stays almost elastic |
+| Hinges below the Life Safety limit | Damage, with a margin left |
+| Hinges past Collapse Prevention | That member needs attention |
+| Hinges gathered in one storey | Possible weak storey |
+| Curve drops before the target | The building may not survive this demand |
 
-It is still a static test of a moving problem. The seminar's closing advice is a good checklist:
+**The most common mistake** is reading the hinge colours at the last step of the analysis. The last step only shows how far the software pushed. The colours that matter are the ones at the target.
 
-1. If higher modes matter, as in tall or irregular buildings, add a dynamic analysis.
-2. If the two sides of a floor move very differently, look at torsion.
-3. If the force drops or the run stops before the target, find out why before trusting the result.
+Do not stop at the hinges either. A column can pass its rotation check and still fail in shear. Joints, walls and slab connections need their own checks. The seminar also notes that BNBC 2020 asks for the push to continue to at least 1.5 times the target, without the total sideways force decreasing before 1.25 times the target.
 
-The third point is where our unretrofitted building stood. The thesis itself recommends checking the results with nonlinear time history analysis and studying the effect of the soil, which our later [conference paper](projects/seismic-response-soil-structure-interaction/index.html) began to do for other buildings.
+## Where pushover can mislead you
+
+Pushover is a static picture of something that is moving. It is a good tool, but it has limits:
+
+- **Tall or irregular buildings.** The usual push follows one vibration mode. When higher modes matter, storey forces can be badly wrong. ASCE 41 then asks for a dynamic analysis as well.
+- **Twisting.** If opposite sides of a floor move very differently, a simple push may miss it. Look at torsion in a full 3D model.
+- **Early stops.** If the run ends before the target, find out why. It may be a real collapse, or only a numerical problem.
+- **Wrong input.** The result is only as good as the hinges and materials you put in.
+
+FEMA 440, a detailed study of these methods, reached a similar view: pushover usually predicts roof displacement well, but it is much weaker for storey forces.
+
+## Remember these five things
+
+1. Pushover shows real strength and the order of damage.
+2. The capacity curve is what the building can do. The target displacement is what the earthquake asks.
+3. Check the damage at the target, never at the last step.
+4. Good detailing, such as closely spaced hoops, gives a building room to bend.
+5. For tall, irregular or twisting buildings, add a dynamic analysis.
+
+This post is for learning. A real building needs an assessment by a qualified structural engineer.
 
 ## Sources
 
-- R. Ahsan, "Pushover Analysis of Reinforced Concrete Buildings: Modelling Decisions and Performance Assessment", seminar slides, Department of Civil Engineering, BUET.
-- M. Z. I. Azad, S. Datta and A. K. M. R. H. Apu, "A Comprehensive Approach to Retrofitting RC Building Using Nonlinear Pushover Analysis", B.Sc. thesis, University of Asia Pacific, Fall 2023. Supervised by Md. Nazmul Alam.
+- R. Ahsan, "Pushover Analysis of Reinforced Concrete Buildings: Modelling Decisions and Performance Assessment", seminar slides, Department of Civil Engineering, BUET. This is the main source, including both worked examples.
+- FEMA 440, [Improvement of Nonlinear Static Seismic Analysis Procedures](https://nehrpsearch.nist.gov/static/files/FEMA/PB2008108249.pdf), 2005.
+- Standards named in the seminar: BNBC 2020, ASCE/SEI 41 and ATC-40.
