@@ -58,7 +58,7 @@ const samplePosts = blog && !database.url ? samples : [];
 </section>
 <script is:inline src={`${root}site.js`}></script>
 <script is:inline src={`${root}chat.js`}></script>
-<script is:inline src={`${root}pointer.js`}></script>
+<script is:inline src={`${root}pointer.js`}></script><script is:inline src={`${root}motion.js`}></script>
 <script is:inline src={`${root}live.js`}></script>
 {samplePosts.length > 0 && <script is:inline type="application/json" id="samples" set:html={JSON.stringify(samplePosts).replace(/</g, '\\u003c')}></script>}
 {scripts.map((s) => <script is:inline src={`${root}${s}`}></script>)}

@@ -164,3 +164,13 @@ a,button,summary,label,.can-zoom,.frames .touch,.board .m,.board .hit,.board .jo
 .post-text{max-width:46rem;margin:0 auto}.post-text .prose{font-size:1.12rem;line-height:1.7;gap:1.25rem}.post-text h1{max-width:none}.prose ol{display:grid;gap:.45rem;padding-left:1.4rem;list-style:decimal}.prose ol li{padding-left:.3rem}.prose ol li::before{display:none}
 .prose h3{margin-top:.6rem}.prose blockquote{margin:0;border-left:.3rem solid var(--pop);padding-left:1.1rem}.prose hr{width:100%;border:0;border-top:1px solid var(--line)}.prose code{background:var(--concrete);padding:.1em .35em;border-radius:.3rem;font-size:.92em;overflow-wrap:anywhere}
 .prose figure{margin:.8rem 0}.prose figure img{width:auto;max-width:100%;max-height:85vh;margin:0 auto;border-radius:.8rem}.prose figcaption{color:var(--soft);font-size:.97rem;line-height:1.45;margin-top:.6rem}.prose .table,.prose table{overflow-x:auto}.prose table{border-collapse:collapse;width:100%;font-size:1rem}.prose th,.prose td{text-align:left;padding:.65rem .9rem .65rem 0;border-bottom:1px solid var(--line);line-height:1.4}.prose a{overflow-wrap:anywhere}
+
+/* Background dots, scroll reveal and frosted header */
+body::before,.near-dots{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,#14574f38 1px,#14574f00 1.6px);background-size:30px 30px}
+.concrete{background:#edf3f299}
+.hero,.band.brick{position:relative;isolation:isolate}.hero::before,.band.brick::before,.hero .near-dots{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,#ffffff26 1px,#fff0 1.6px);background-size:30px 30px}
+.near-dots{opacity:0;transition:opacity .4s;background-image:radial-gradient(circle,#14574f8c 1.3px,#14574f00 2.1px);-webkit-mask-image:radial-gradient(circle 9rem at var(--x,50%) var(--y,50%),#000,#0000);mask-image:radial-gradient(circle 9rem at var(--x,50%) var(--y,50%),#000,#0000)}
+.hero .near-dots{background-image:radial-gradient(circle,#ffe39a 1.4px,#ffe39a00 2.1px)}.near-dots.on{opacity:1}
+header.top{background:#fffffff2}@supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.top{background:#ffffffd1;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}.wait{opacity:0}.rise{animation:rise .75s cubic-bezier(.2,.7,.2,1) backwards}
+@media(prefers-reduced-motion:reduce){.wait{opacity:1}.rise{animation:none}}@media print{.wait{opacity:1}.rise{animation:none}body::before,.near-dots{display:none}}
