@@ -6,7 +6,7 @@ tags: [civil-engineering, technical-writing]
 ---
 Take a building and push it sideways, a little harder each time, until it starts to break. Watch which part gives way first, how far the top moves, and how much force it takes. That is pushover analysis. It all happens in a computer model, and it is one of the clearest ways to see how a building would behave in a strong earthquake.
 
-This lesson is based on a seminar by Dr. Raquib Ahsan, Professor of Civil Engineering at BUET. The explanations and drawings here are my own, so any mistake is mine too.
+This lesson is based on a seminar by Dr. Raquib Ahsan, Professor of Civil Engineering at BUET. The explanations are in plain words and the drawings are new, so any mistake here is not Dr. Ahsan's.
 
 ## Why normal design does not show everything
 
