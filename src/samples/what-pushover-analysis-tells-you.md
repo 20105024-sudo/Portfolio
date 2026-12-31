@@ -42,8 +42,7 @@ Our thesis studied a five-storey flat-slab building in Narayanganj. The lower pa
 
 We modelled it in ETABS and pushed it in both directions.
 
-- Along X, resistance peaked at about 86 kip (380 kN).
-- Along Y, it peaked at about 46 kip (200 kN), roughly half as much.
+- Along Y, the building resisted only about half as much sideways force as along X.
 - The target displacement could not be reached along X, and the solution did not converge along Y.
 
 So the pushover did more than say the building was weak. It said which way it was weak.
@@ -52,16 +51,14 @@ So the pushover did more than say the building was weak. It said which way it wa
 
 We wrapped selected columns in new reinforced concrete, a method called jacketing. They grew to 18 by 18 inches, with 4,000 psi concrete and 60,000 psi steel. Not every column needed it: the thesis lists 11 below ground, 9 on the ground floor and 2 on the first floor.
 
-![Pushover curves before (dotted) and after (solid) retrofitting, redrawn from Figures 4-1 and 4-2 of the thesis.](images/blog/pushover-before-after.svg)
+Then we pushed the model again. This time it reached the target displacement in both directions:
 
-| | Before | After |
+| Target displacement at BSE-1E | Before | After |
 | --- | --- | --- |
-| Peak along X | about 86 kip | about 108 kip |
-| Peak along Y | about 46 kip | about 82 kip |
-| Target at BSE-1E, X | not reached | 5.95 in (151 mm) |
-| Target at BSE-1E, Y | no solution | 5.44 in (138 mm) |
+| Along X | not reached | 5.95 in (151 mm) |
+| Along Y | no solution | 5.44 in (138 mm) |
 
-The peaks are read from the curves, so treat them as approximate. The weak direction gained the most, close to 80 percent. At the target for the larger earthquake level, BSE-2E, none of the 508 hinges had passed the Life Safety limit.
+The strengthened building also resisted more sideways force in both directions. At the target for the larger earthquake level, BSE-2E, none of the 508 hinges had passed the Life Safety limit.
 
 ## What a pushover does not tell you
 
@@ -71,7 +68,7 @@ It is still a static test of a moving problem. The seminar's closing advice is a
 2. If the two sides of a floor move very differently, look at torsion.
 3. If the force drops or the run stops before the target, find out why before trusting the result.
 
-The third point is where our unretrofitted building stood. It also applies in a milder way after the retrofit: at the target, the curve is already past its peak and slowly falling, so that part of the result deserves a careful look. The thesis itself recommends checking the results with nonlinear time history analysis and studying the effect of the soil, which our later [conference paper](projects/seismic-response-soil-structure-interaction/index.html) began to do for other buildings.
+The third point is where our unretrofitted building stood. The thesis itself recommends checking the results with nonlinear time history analysis and studying the effect of the soil, which our later [conference paper](projects/seismic-response-soil-structure-interaction/index.html) began to do for other buildings.
 
 ## Sources
 
